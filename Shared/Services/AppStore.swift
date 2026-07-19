@@ -1,0 +1,102 @@
+import Foundation
+import Observation
+
+@MainActor @Observable
+final class AppStore {
+    var plans: [WorkoutPlan] = [] { didSet { savePlans() } }
+    var history: [WorkoutRecord] = [] { didSet { saveHistory() } }
+    var activeSession: WorkoutSession?
+
+    private let plansURL: URL
+    private let historyURL: URL
+    private let sessionURL: URL
+    private let encoder = JSONEncoder()
+    private let decoder = JSONDecoder()
+
+    init(directory: URL? = nil) {
+        let base = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appending(path: "LiftState", directoryHint: .isDirectory)
+        try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        plansURL = base.appending(path: "plans.json")
+        historyURL = base.appending(path: "history.json")
+        sessionURL = base.appending(path: "active-session.json")
+        plans = load([WorkoutPlan].self, from: plansURL) ?? [.sample]
+        history = load([WorkoutRecord].self, from: historyURL) ?? []
+        if let snapshot = load(SessionSnapshot.self, from: sessionURL), snapshot.phase != .completed {
+            attach(WorkoutSession(snapshot: snapshot))
+        }
+    }
+
+    func start(plan: WorkoutPlan, day: WorkoutDay) {
+        let session = WorkoutSession(planName: plan.name, day: day)
+        attach(session)
+#if os(iOS)
+        Task { await LiveActivityManager.shared.start(for: session) }
+#endif
+    }
+
+    func completeSession() {
+        guard let session = activeSession else { return }
+#if os(iOS)
+        Task { await LiveActivityManager.shared.end(for: session) }
+#endif
+        history.insert(session.record(), at: 0)
+        activeSession = nil
+        try? FileManager.default.removeItem(at: sessionURL)
+    }
+
+    func addDay(to planID: UUID) {
+        guard let index = plans.firstIndex(where: { $0.id == planID }) else { return }
+        plans[index].days.append(WorkoutDay(name: "New Day", blocks: []))
+    }
+
+    func addBlock(_ kind: BlockKind, to dayID: UUID, in planID: UUID) {
+        guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
+              let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }) else { return }
+        let exercise = Exercise(name: kind == .timed ? "New Timed Exercise" : "New Exercise",
+                                targetReps: kind == .timed ? 0 : 8, targetWeight: 0,
+                                duration: kind == .timed ? 45 : nil)
+        plans[planIndex].days[dayIndex].blocks.append(
+            ExerciseBlock(kind: kind, exercises: [exercise], rounds: 3, restSeconds: kind == .timed ? 0 : 60)
+        )
+    }
+
+    private func attach(_ session: WorkoutSession) {
+        activeSession = session
+        session.onChange = { [weak self, weak session] snapshot in
+            guard let self else { return }
+            self.save(snapshot, to: self.sessionURL)
+#if os(iOS)
+            PhoneConnectivity.shared.send(snapshot)
+            if let session { Task { await LiveActivityManager.shared.update(for: session) } }
+#endif
+        }
+        save(session.snapshot, to: sessionURL)
+#if os(iOS)
+        PhoneConnectivity.shared.activate()
+        PhoneConnectivity.shared.onCommand = { [weak session] command in
+            guard let session else { return }
+            switch command {
+            case "complete": session.completeCurrent()
+            case "skip": session.skipTimer()
+            case "add30": session.addTime(30)
+            default: break
+            }
+        }
+        PhoneConnectivity.shared.send(session.snapshot)
+#endif
+    }
+
+    private func savePlans() { save(plans, to: plansURL) }
+    private func saveHistory() { save(history, to: historyURL) }
+
+    private func save<T: Encodable>(_ value: T, to url: URL?) {
+        guard let url, let data = try? encoder.encode(value) else { return }
+        try? data.write(to: url, options: .atomic)
+    }
+
+    private func load<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return try? decoder.decode(type, from: data)
+    }
+}

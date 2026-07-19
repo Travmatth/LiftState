@@ -1,0 +1,40 @@
+import XCTest
+@testable import LiftState
+
+@MainActor
+final class WorkoutSessionTests: XCTestCase {
+    func testSupersetRestsOnlyAfterFullRound() {
+        let day = WorkoutPlan.sample.days[0]
+        let session = WorkoutSession(planName: "Test", day: day, now: Date(timeIntervalSince1970: 1_000))
+
+        XCTAssertEqual(session.currentExercise?.name, "Bench Press")
+        session.completeCurrent(now: Date(timeIntervalSince1970: 1_010))
+        XCTAssertEqual(session.currentExercise?.name, "Cable Row")
+        XCTAssertEqual(session.snapshot.phase, .exerciseReady)
+
+        session.completeCurrent(now: Date(timeIntervalSince1970: 1_020))
+        XCTAssertEqual(session.snapshot.phase, .resting)
+        XCTAssertEqual(session.snapshot.timerEndDate, Date(timeIntervalSince1970: 1_080))
+        XCTAssertEqual(session.snapshot.currentRound, 2)
+        XCTAssertEqual(session.currentExercise?.name, "Bench Press")
+        XCTAssertEqual(session.nextExercise?.name, "Bench Press")
+    }
+
+    func testRestExpiryRevealsNextExercise() {
+        let session = WorkoutSession(planName: "Test", day: WorkoutPlan.sample.days[0])
+        session.completeCurrent()
+        session.completeCurrent()
+        session.timerDidExpire()
+        XCTAssertEqual(session.snapshot.phase, .exerciseReady)
+        XCTAssertEqual(session.currentExercise?.name, "Bench Press")
+    }
+
+    func testAbsoluteTimerAddTime() {
+        let start = Date(timeIntervalSince1970: 2_000)
+        let session = WorkoutSession(planName: "Test", day: WorkoutPlan.sample.days[0], now: start)
+        session.completeCurrent(now: start)
+        session.completeCurrent(now: start)
+        session.addTime(30, now: start)
+        XCTAssertEqual(session.snapshot.timerEndDate, start.addingTimeInterval(90))
+    }
+}
