@@ -8,7 +8,7 @@ struct PlansView: View {
             ForEach(store.plans) { plan in
                 LazyVStack(spacing: 12) {
                     ForEach(plan.days) { day in
-                        SwipeRightToDelete(label: day.name) {
+                        SwipeLeftToDelete(label: day.name) {
                             withAnimation { store.deleteDay(day.id, from: plan.id) }
                         } content: {
                             NavigationLink(value: PlanDayRoute(planID: plan.id, dayID: day.id)) {
@@ -64,14 +64,16 @@ struct PlansView: View {
     }
 }
 
-private struct SwipeRightToDelete<Content: View>: View {
+private struct SwipeLeftToDelete<Content: View>: View {
     let label: String
     let action: () -> Void
     @ViewBuilder let content: Content
     @State private var offset: CGFloat = 0
+    @State private var dragOrigin: CGFloat = 0
+    @State private var isDragging = false
 
     var body: some View {
-        ZStack(alignment: .leading) {
+        ZStack(alignment: .trailing) {
             Button(role: .destructive, action: action) {
                 Label("Delete \(label)", systemImage: "trash.fill")
                     .labelStyle(.iconOnly).font(.title2.bold()).foregroundStyle(.white)
@@ -81,18 +83,29 @@ private struct SwipeRightToDelete<Content: View>: View {
             .frame(maxHeight: .infinity)
             .background(LiftTheme.red, in: RoundedRectangle(cornerRadius: 14))
 
-            content.offset(x: offset)
+            content
+                .offset(x: offset)
         }
         .clipShape(RoundedRectangle(cornerRadius: 14))
-        .simultaneousGesture(
+        .highPriorityGesture(
             DragGesture(minimumDistance: 12)
                 .onChanged { value in
                     guard abs(value.translation.width) > abs(value.translation.height) else { return }
-                    offset = min(96, max(0, value.translation.width))
+                    if !isDragging {
+                        isDragging = true
+                        dragOrigin = offset
+                    }
+                    offset = min(0, max(-110, dragOrigin + value.translation.width))
                 }
                 .onEnded { value in
-                    if value.translation.width > 130 { action() }
-                    else { withAnimation(.snappy) { offset = value.translation.width > 50 ? 82 : 0 } }
+                    defer { isDragging = false }
+                    let predictedOffset = dragOrigin + value.predictedEndTranslation.width
+                    if predictedOffset < -150 {
+                        withAnimation(.snappy) { offset = -UIScreen.main.bounds.width }
+                        action()
+                    } else {
+                        withAnimation(.snappy) { offset = predictedOffset < -45 ? -82 : 0 }
+                    }
                 }
         )
     }

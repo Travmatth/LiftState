@@ -72,7 +72,7 @@ struct ExerciseLibraryView: View {
             } label: {
                 Label(exercise.name, systemImage: "dumbbell.fill")
             }
-            .swipeActions(edge: .leading, allowsFullSwipe: true) {
+            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                 Button(role: .destructive) { store.deleteExercise(named: exercise.name) } label: {
                     Label("Delete", systemImage: "trash")
                 }
