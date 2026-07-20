@@ -78,22 +78,27 @@ struct DayEditorView: View {
                                             block.rounds = max(1, block.rounds - 1)
                                         } label: {
                                             Image(systemName: "minus")
-                                                .frame(width: 40, height: 34)
+                                                .frame(width: 44, height: 40, alignment: .center)
+                                                .contentShape(Rectangle())
                                         }
+                                        .buttonStyle(.plain)
                                         .disabled(block.rounds == 1)
 
                                         Text("\(block.rounds)")
                                             .font(.subheadline.bold().monospacedDigit())
-                                            .frame(minWidth: 38)
+                                            .frame(minWidth: 38, minHeight: 40, alignment: .center)
 
                                         Button {
                                             block.rounds = min(20, block.rounds + 1)
                                         } label: {
                                             Image(systemName: "plus")
-                                                .frame(width: 40, height: 34)
+                                                .frame(width: 44, height: 40, alignment: .center)
+                                                .contentShape(Rectangle())
                                         }
+                                        .buttonStyle(.plain)
                                         .disabled(block.rounds == 20)
                                     }
+                                    .frame(height: 40, alignment: .center)
                                     .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
                                 }
 
