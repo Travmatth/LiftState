@@ -21,6 +21,7 @@
 		A012 /* PhoneConnectivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015 /* PhoneConnectivity.swift */; };
 		A013 /* LiftStateWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = P002 /* LiftStateWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A014 /* LiftStateWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = P003 /* LiftStateWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F008 /* Assets.xcassets */; };
 		T001 /* WorkoutSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F040 /* WorkoutSessionTests.swift */; };
 		T002 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F050 /* XCTest.framework */; };
 		W001 /* LiftStateWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020 /* LiftStateWatchApp.swift */; };
@@ -28,6 +29,7 @@
 		W003 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022 /* WatchRootView.swift */; };
 		W004 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* WorkoutModels.swift */; };
 		W005 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011 /* WorkoutSession.swift */; };
+		W006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F023 /* Assets.xcassets */; };
 		X001 /* LiftStateWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F030 /* LiftStateWidgets.swift */; };
 		X002 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* WorkoutModels.swift */; };
 		X003 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* WorkoutActivityAttributes.swift */; };
@@ -90,6 +92,7 @@
 		F005 /* ActiveWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveWorkoutView.swift; sourceTree = "<group>"; };
 		F006 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		F007 /* LiftState.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftState.entitlements; sourceTree = "<group>"; };
+		F008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F010 /* WorkoutModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutModels.swift; sourceTree = "<group>"; };
 		F011 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		F012 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
@@ -99,6 +102,7 @@
 		F020 /* LiftStateWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWatchApp.swift; sourceTree = "<group>"; };
 		F021 /* WatchWorkoutModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWorkoutModel.swift; sourceTree = "<group>"; };
 		F022 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
+		F023 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F030 /* LiftStateWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWidgets.swift; sourceTree = "<group>"; };
 		F031 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F040 /* WorkoutSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionTests.swift; sourceTree = "<group>"; };
@@ -145,6 +149,7 @@
 		G_APP /* LiftStateApp */ = {
 			isa = PBXGroup;
 			children = (
+				F008 /* Assets.xcassets */,
 				F001 /* LiftStateApp.swift */,
 				F002 /* RootView.swift */,
 				F003 /* PlansView.swift */,
@@ -223,6 +228,7 @@
 		G_WATCH /* LiftStateWatch */ = {
 			isa = PBXGroup;
 			children = (
+				F023 /* Assets.xcassets */,
 				F020 /* LiftStateWatchApp.swift */,
 				F021 /* WatchWorkoutModel.swift */,
 				F022 /* WatchRootView.swift */,
@@ -379,6 +385,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A015 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,6 +400,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				W006 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -479,6 +487,7 @@
 		APP_DEBUG /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_ENTITLEMENTS = LiftStateApp/LiftState.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -503,6 +512,7 @@
 		APP_RELEASE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_ENTITLEMENTS = LiftStateApp/LiftState.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -606,6 +616,7 @@
 		WATCH_DEBUG /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4663C4BQ29;
@@ -628,6 +639,7 @@
 		WATCH_RELEASE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4663C4BQ29;
