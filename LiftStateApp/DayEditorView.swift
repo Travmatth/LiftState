@@ -39,21 +39,35 @@ struct DayEditorView: View {
                             }.padding(12)
                             Divider().overlay(.white.opacity(0.08))
                             ForEach(Array($block.exercises.enumerated()), id: \.element.id) { exerciseIndex, $exercise in
-                                NavigationLink {
-                                    ExerciseEditorView(exercise: $exercise)
-                                } label: {
-                                    HStack(spacing: 10) {
-                                        Text(block.kind == .superset ? "A\(exerciseIndex + 1)" : "\(exerciseIndex + 1)")
-                                            .font(.subheadline.bold()).foregroundStyle(block.kind == .superset ? LiftTheme.red : .secondary)
-                                            .frame(width: 28)
-                                        VStack(alignment: .leading, spacing: 3) {
-                                            Text(exercise.name).font(.headline)
-                                            Text("\(block.rounds) × \(exercise.prescription)").font(.caption).foregroundStyle(.secondary)
+                                SwipeLeftToDelete(label: exercise.name) {
+                                    withAnimation {
+                                        store.deleteExercise(
+                                            exercise.id,
+                                            from: block.id,
+                                            in: route.dayID,
+                                            planID: route.planID
+                                        )
+                                    }
+                                } content: {
+                                    NavigationLink {
+                                        ExerciseEditorView(exercise: $exercise)
+                                    } label: {
+                                        HStack(spacing: 10) {
+                                            Text(block.kind == .superset ? "A\(exerciseIndex + 1)" : "\(exerciseIndex + 1)")
+                                                .font(.subheadline.bold()).foregroundStyle(block.kind == .superset ? LiftTheme.red : .secondary)
+                                                .frame(width: 28)
+                                            VStack(alignment: .leading, spacing: 3) {
+                                                Text(exercise.name).font(.headline)
+                                                Text("\(block.rounds) × \(exercise.prescription)").font(.caption).foregroundStyle(.secondary)
+                                            }
+                                            Spacer()
+                                            Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
                                         }
-                                        Spacer()
-                                        Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
-                                    }.padding(12)
-                                }.buttonStyle(.plain)
+                                        .padding(12)
+                                        .background(LiftTheme.card)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                                 if exerciseIndex < block.exercises.count - 1 { Divider().padding(.leading, 50) }
                             }
                             Button {

@@ -64,7 +64,7 @@ struct PlansView: View {
     }
 }
 
-private struct SwipeLeftToDelete<Content: View>: View {
+struct SwipeLeftToDelete<Content: View>: View {
     let label: String
     let action: () -> Void
     @ViewBuilder let content: Content

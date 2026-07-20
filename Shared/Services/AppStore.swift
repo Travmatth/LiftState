@@ -80,6 +80,18 @@ final class AppStore {
         }
     }
 
+    func deleteExercise(_ exerciseID: UUID, from blockID: UUID, in dayID: UUID, planID: UUID) {
+        guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
+              let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }),
+              let blockIndex = plans[planIndex].days[dayIndex].blocks.firstIndex(where: { $0.id == blockID }) else {
+            return
+        }
+        plans[planIndex].days[dayIndex].blocks[blockIndex].exercises.removeAll { $0.id == exerciseID }
+        if plans[planIndex].days[dayIndex].blocks[blockIndex].exercises.isEmpty {
+            plans[planIndex].days[dayIndex].blocks.remove(at: blockIndex)
+        }
+    }
+
     func addBlock(_ kind: BlockKind, to dayID: UUID, in planID: UUID) {
         guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
               let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }) else { return }
