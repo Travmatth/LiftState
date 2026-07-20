@@ -249,6 +249,12 @@ struct DayEditorView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(exercise.name).font(.headline)
                 Text("\(block.rounds) × \(exercise.prescription)").font(.caption).foregroundStyle(.secondary)
+                if !exercise.notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text(exercise.notes)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Spacer()
             if isEditable {
