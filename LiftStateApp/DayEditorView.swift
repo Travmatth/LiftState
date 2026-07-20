@@ -8,8 +8,13 @@ struct DayEditorView: View {
     @State private var showingExerciseEditor = false
     @State private var targetBlockID: UUID?
     @State private var editingExerciseID: UUID?
-    @State private var exerciseDraft = Exercise(name: "New Exercise", targetReps: 8, targetWeight: 0)
-    @State private var isEditingDay = false
+    @State private var exerciseDraft = Exercise(name: "", targetReps: 8, targetWeight: 0)
+    @State private var isEditingDay: Bool
+
+    init(route: PlanDayRoute) {
+        self.route = route
+        _isEditingDay = State(initialValue: route.startsInEditMode)
+    }
 
     private var planIndex: Int? { store.plans.firstIndex { $0.id == route.planID } }
     private var dayIndex: Int? {
@@ -73,7 +78,7 @@ struct DayEditorView: View {
                                     targetBlockID = block.id
                                     editingExerciseID = nil
                                     exerciseDraft = Exercise(
-                                        name: block.kind == .timed ? "New Timed Exercise" : "New Exercise",
+                                        name: "",
                                         targetReps: block.kind == .timed ? 0 : 8,
                                         targetWeight: 0,
                                         duration: block.kind == .timed ? 45 : nil
@@ -312,7 +317,7 @@ struct ExerciseEditorView: View {
             TextField("Notes", text: $exercise.notes, axis: .vertical)
         }
         .scrollContentBackground(.hidden).background(LiftTheme.background)
-        .navigationTitle(exercise.name)
+        .navigationTitle(exercise.name.isEmpty ? "New Exercise" : exercise.name)
     }
 }
 

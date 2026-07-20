@@ -5,6 +5,7 @@ struct PlansView: View {
     @State private var selectedPlanID: UUID?
     @State private var showingRename = false
     @State private var planNameDraft = ""
+    @State private var newDayRoute: PlanDayRoute?
 
     private var selectedPlan: WorkoutPlan? {
         store.plans.first { $0.id == selectedPlanID } ?? store.plans.first
@@ -56,7 +57,7 @@ struct PlansView: View {
                             .padding()
                         }
                     }
-                    Button { store.addDay(to: plan.id) } label: {
+                    Button { addDayAndEdit(in: plan.id) } label: {
                         Label("Add Day", systemImage: "plus")
                             .frame(maxWidth: .infinity).padding(12)
                             .background(RoundedRectangle(cornerRadius: 12).stroke(LiftTheme.blue))
@@ -100,12 +101,20 @@ struct PlansView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Add", systemImage: "plus") {
-                    if let id = selectedPlan?.id { store.addDay(to: id) }
+                    if let id = selectedPlan?.id { addDayAndEdit(in: id) }
                 }
                 .labelStyle(.iconOnly)
             }
         }
         .navigationDestination(for: PlanDayRoute.self) { route in DayEditorView(route: route) }
+        .navigationDestination(isPresented: Binding(
+            get: { newDayRoute != nil },
+            set: { if !$0 { newDayRoute = nil } }
+        )) {
+            if let newDayRoute {
+                DayEditorView(route: newDayRoute)
+            }
+        }
         .alert("Rename Workout Plan", isPresented: $showingRename) {
             TextField("Plan name", text: $planNameDraft)
             Button("Cancel", role: .cancel) {}
@@ -113,6 +122,11 @@ struct PlansView: View {
                 if let id = selectedPlan?.id { store.renamePlan(id, to: planNameDraft) }
             }
         }
+    }
+
+    private func addDayAndEdit(in planID: UUID) {
+        guard let dayID = store.addDay(to: planID) else { return }
+        newDayRoute = PlanDayRoute(planID: planID, dayID: dayID, startsInEditMode: true)
     }
 
     private func dayNumber(_ day: WorkoutDay) -> String { day.name.components(separatedBy: "—").first?.trimmingCharacters(in: .whitespaces) ?? day.name }
@@ -190,4 +204,5 @@ struct SwipeLeftToDelete<Content: View>: View {
 struct PlanDayRoute: Hashable {
     let planID: UUID
     let dayID: UUID
+    var startsInEditMode = false
 }

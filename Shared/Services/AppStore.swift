@@ -59,9 +59,12 @@ final class AppStore {
         try? FileManager.default.removeItem(at: sessionURL)
     }
 
-    func addDay(to planID: UUID) {
-        guard let index = plans.firstIndex(where: { $0.id == planID }) else { return }
-        plans[index].days.append(WorkoutDay(name: "New Day", blocks: []))
+    @discardableResult
+    func addDay(to planID: UUID) -> UUID? {
+        guard let index = plans.firstIndex(where: { $0.id == planID }) else { return nil }
+        let day = WorkoutDay(name: "New Day", blocks: [])
+        plans[index].days.append(day)
+        return day.id
     }
 
     @discardableResult
@@ -152,7 +155,7 @@ final class AppStore {
     func addBlock(_ kind: BlockKind, to dayID: UUID, in planID: UUID) {
         guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
               let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }) else { return }
-        let exercise = Exercise(name: kind == .timed ? "New Timed Exercise" : "New Exercise",
+        let exercise = Exercise(name: "",
                                 targetReps: kind == .timed ? 0 : 8, targetWeight: 0,
                                 duration: kind == .timed ? 45 : nil)
         plans[planIndex].days[dayIndex].blocks.append(
