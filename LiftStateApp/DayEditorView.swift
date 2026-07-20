@@ -68,18 +68,62 @@ struct DayEditorView: View {
                                     .frame(maxWidth: .infinity).padding(.vertical, 9)
                             }
                             Divider().overlay(.white.opacity(0.08))
-                            HStack {
-                                Stepper("Rounds", value: $block.rounds, in: 1...20).labelsHidden()
-                                Spacer()
-                                if block.kind != .timed {
-                                    Menu("Rest \(Int(block.restSeconds))s") {
-                                        ForEach([0, 30, 45, 60, 90, 120, 180], id: \.self) { value in
-                                            Button("\(value) sec") { block.restSeconds = Double(value) }
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text("ROUNDS")
+                                        .font(.caption2.bold())
+                                        .foregroundStyle(.secondary)
+                                    HStack(spacing: 0) {
+                                        Button {
+                                            block.rounds = max(1, block.rounds - 1)
+                                        } label: {
+                                            Image(systemName: "minus")
+                                                .frame(width: 40, height: 34)
                                         }
-                                    }.font(.caption)
+                                        .disabled(block.rounds == 1)
+
+                                        Text("\(block.rounds)")
+                                            .font(.subheadline.bold().monospacedDigit())
+                                            .frame(minWidth: 38)
+
+                                        Button {
+                                            block.rounds = min(20, block.rounds + 1)
+                                        } label: {
+                                            Image(systemName: "plus")
+                                                .frame(width: 40, height: 34)
+                                        }
+                                        .disabled(block.rounds == 20)
+                                    }
+                                    .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
+                                }
+
+                                Spacer(minLength: 8)
+                                if block.kind != .timed {
+                                    VStack(alignment: .trailing, spacing: 6) {
+                                        Text("REST")
+                                            .font(.caption2.bold())
+                                            .foregroundStyle(.secondary)
+                                        Menu {
+                                            ForEach([0, 30, 45, 60, 90, 120, 180], id: \.self) { value in
+                                                Button(value == 0 ? "No rest" : "\(value) sec") {
+                                                    block.restSeconds = Double(value)
+                                                }
+                                            }
+                                        } label: {
+                                            HStack(spacing: 6) {
+                                                Text(block.restSeconds == 0 ? "None" : "\(Int(block.restSeconds)) sec")
+                                                Image(systemName: "chevron.up.chevron.down")
+                                                    .font(.caption2)
+                                            }
+                                            .font(.subheadline.bold())
+                                            .frame(height: 34)
+                                            .padding(.horizontal, 12)
+                                            .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
+                                        }
+                                    }
                                 }
                             }
-                            .padding(.horizontal, 12).padding(.bottom, 8)
+                            .padding(12)
                         }
                         .background(LiftTheme.card, in: RoundedRectangle(cornerRadius: 14))
                     }
