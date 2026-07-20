@@ -38,6 +38,23 @@ struct PlansView: View {
                             }
                             .buttonStyle(.plain)
                         }
+                        .contextMenu {
+                            Button {
+                                store.start(plan: plan, day: day)
+                            } label: {
+                                Label("Start Workout", systemImage: "play.fill")
+                            }
+                            .disabled(day.blocks.flatMap(\.exercises).isEmpty)
+                        } preview: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(day.name).font(.title3.bold())
+                                Text("\(day.blocks.flatMap(\.exercises).count) exercises")
+                                    .foregroundStyle(.secondary)
+                                Label("Ready to start", systemImage: "play.circle.fill")
+                                    .foregroundStyle(LiftTheme.blue)
+                            }
+                            .padding()
+                        }
                     }
                     Button { store.addDay(to: plan.id) } label: {
                         Label("Add Day", systemImage: "plus")
