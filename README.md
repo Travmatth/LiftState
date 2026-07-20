@@ -29,10 +29,11 @@ The repository ships with sample Push/Pull/Legs data so the primary flow is imme
 
 ## Verification
 
-Core tests:
+Core tests run through the shared Xcode scheme:
 
 ```sh
-swift test
+xcodebuild -project LiftState.xcodeproj -scheme LiftState \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' test
 ```
 
 Device-SDK compile checks:
@@ -56,4 +57,3 @@ The app database is currently an atomic local Codable store. This keeps the MVP 
 - Live Activity buttons/App Intents and a watch-face complication are follow-on work; the Live Activity itself is implemented.
 - CloudKit, circuits, substitutions, advanced analytics, and media are outside the requested v1 boundary.
 - Watch workouts presently depend on the iPhone session as source of truth. Adding `HKWorkoutSession` is the next step for extended runtime and workout metrics.
-
