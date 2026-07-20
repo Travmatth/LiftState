@@ -24,6 +24,23 @@ final class WatchWorkoutModel: NSObject, WCSessionDelegate {
         return block.exercises[snapshot.currentExerciseIndex]
     }
 
+    var currentBlock: ExerciseBlock? {
+        guard let snapshot,
+              snapshot.day.blocks.indices.contains(snapshot.currentBlockIndex) else { return nil }
+        return snapshot.day.blocks[snapshot.currentBlockIndex]
+    }
+
+    var nextExercise: Exercise? {
+        guard let snapshot, let block = currentBlock else { return nil }
+        if snapshot.phase == .resting { return currentExercise }
+        let nextIndex = snapshot.currentExerciseIndex + 1
+        if block.exercises.indices.contains(nextIndex) { return block.exercises[nextIndex] }
+        if snapshot.currentRound < block.rounds { return block.exercises.first }
+        let nextBlockIndex = snapshot.currentBlockIndex + 1
+        guard snapshot.day.blocks.indices.contains(nextBlockIndex) else { return nil }
+        return snapshot.day.blocks[nextBlockIndex].exercises.first
+    }
+
     func command(_ command: String) {
         if WCSession.default.isReachable {
             WCSession.default.sendMessage(["command": command], replyHandler: nil)
