@@ -43,12 +43,20 @@ private struct WorkoutDetailView: View {
     var body: some View {
         List {
             Section {
+                LabeledContent("Date", value: workout.completedAt.formatted(date: .long, time: .omitted))
+                LabeledContent("Started", value: workout.startedAt.formatted(date: .omitted, time: .shortened))
+                LabeledContent("Finished", value: workout.completedAt.formatted(date: .omitted, time: .shortened))
                 LabeledContent("Duration", value: Duration.seconds(workout.duration).formatted(.units()))
                 LabeledContent("Volume", value: "\(Int(workout.volume).formatted()) lb")
             }
             Section("Sets") {
                 ForEach(workout.sets) { set in
-                    LabeledContent(set.exerciseName, value: "\(set.weight.formatted()) × \(set.actualReps)")
+                    VStack(alignment: .leading, spacing: 4) {
+                        LabeledContent(set.exerciseName, value: "\(set.weight.formatted()) × \(set.actualReps)")
+                        Text(set.completedAt.formatted(date: .omitted, time: .standard))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
         }.scrollContentBackground(.hidden).background(LiftTheme.background).navigationTitle(workout.dayName)
@@ -76,8 +84,9 @@ struct ExerciseHistoryView: View {
                 LiftCard {
                     ForEach(Array(sessions.enumerated()), id: \.offset) { index, session in
                         VStack(alignment: .leading, spacing: 5) {
-                            Text(index == 0 ? "Today" : session.date.formatted(date: .abbreviated, time: .omitted))
-                                .font(.subheadline.bold()).foregroundStyle(index == 0 ? LiftTheme.blue : .secondary)
+                            let isToday = Calendar.current.isDateInToday(session.date)
+                            Text(isToday ? "Today" : session.date.formatted(date: .abbreviated, time: .omitted))
+                                .font(.subheadline.bold()).foregroundStyle(isToday ? LiftTheme.blue : .secondary)
                             HStack {
                                 Text(setsSummary(session.sets)).font(.headline)
                                 Spacer()

@@ -51,4 +51,18 @@ final class WorkoutSessionTests: XCTestCase {
         session.timerDidExpire(now: start.addingTimeInterval(45))
         XCTAssertEqual(session.snapshot.phase, .completed)
     }
+
+    func testWorkoutHistoryPreservesSessionAndSetDates() {
+        let startedAt = Date(timeIntervalSince1970: 4_000)
+        let setCompletedAt = Date(timeIntervalSince1970: 4_030)
+        let workoutCompletedAt = Date(timeIntervalSince1970: 4_100)
+        let session = WorkoutSession(planName: "Test", day: WorkoutPlan.sample.days[1], now: startedAt)
+
+        session.completeCurrent(now: setCompletedAt)
+        let record = session.record(now: workoutCompletedAt)
+
+        XCTAssertEqual(record.startedAt, startedAt)
+        XCTAssertEqual(record.completedAt, workoutCompletedAt)
+        XCTAssertEqual(record.sets.first?.completedAt, setCompletedAt)
+    }
 }

@@ -22,7 +22,8 @@ final class AppStore {
         historyURL = base.appending(path: "history.json")
         sessionURL = base.appending(path: "active-session.json")
         plans = load([WorkoutPlan].self, from: plansURL) ?? [.sample]
-        history = load([WorkoutRecord].self, from: historyURL) ?? []
+        history = (load([WorkoutRecord].self, from: historyURL) ?? [])
+            .sorted { $0.completedAt > $1.completedAt }
         if let snapshot = load(SessionSnapshot.self, from: sessionURL), snapshot.phase != .completed {
             attach(WorkoutSession(snapshot: snapshot))
         }
@@ -41,7 +42,8 @@ final class AppStore {
 #if os(iOS)
         Task { await LiveActivityManager.shared.end(for: session) }
 #endif
-        history.insert(session.record(), at: 0)
+        history.append(session.record())
+        history.sort { $0.completedAt > $1.completedAt }
         activeSession = nil
         try? FileManager.default.removeItem(at: sessionURL)
     }
@@ -60,6 +62,40 @@ final class AppStore {
     func addDay(to planID: UUID) {
         guard let index = plans.firstIndex(where: { $0.id == planID }) else { return }
         plans[index].days.append(WorkoutDay(name: "New Day", blocks: []))
+    }
+
+    @discardableResult
+    func createPlan() -> UUID {
+        let plan = WorkoutPlan(name: "New Workout Plan", days: [])
+        plans.append(plan)
+        return plan.id
+    }
+
+    func renamePlan(_ planID: UUID, to name: String) {
+        guard let index = plans.firstIndex(where: { $0.id == planID }) else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        plans[index].name = trimmed
+        plans[index].updatedAt = .now
+    }
+
+    @discardableResult
+    func duplicatePlan(_ planID: UUID) -> UUID? {
+        guard var copy = plans.first(where: { $0.id == planID }) else { return nil }
+        copy.id = UUID()
+        copy.name += " Copy"
+        copy.updatedAt = .now
+        for dayIndex in copy.days.indices {
+            copy.days[dayIndex].id = UUID()
+            for blockIndex in copy.days[dayIndex].blocks.indices {
+                copy.days[dayIndex].blocks[blockIndex].id = UUID()
+                for exerciseIndex in copy.days[dayIndex].blocks[blockIndex].exercises.indices {
+                    copy.days[dayIndex].blocks[blockIndex].exercises[exerciseIndex].id = UUID()
+                }
+            }
+        }
+        plans.append(copy)
+        return copy.id
     }
 
     func deleteDay(_ dayID: UUID, from planID: UUID) {

@@ -2,10 +2,17 @@ import SwiftUI
 
 struct PlansView: View {
     @Environment(AppStore.self) private var store
+    @State private var selectedPlanID: UUID?
+    @State private var showingRename = false
+    @State private var planNameDraft = ""
+
+    private var selectedPlan: WorkoutPlan? {
+        store.plans.first { $0.id == selectedPlanID } ?? store.plans.first
+    }
 
     var body: some View {
         ScrollView {
-            ForEach(store.plans) { plan in
+            if let plan = selectedPlan {
                 LazyVStack(spacing: 12) {
                     ForEach(plan.days) { day in
                         SwipeLeftToDelete(label: day.name) {
@@ -42,12 +49,53 @@ struct PlansView: View {
             }
         }
         .background(LiftTheme.background)
-        .navigationTitle(store.plans.first?.name ?? "Workout Plans")
+        .navigationTitle(selectedPlan?.name ?? "Workout Plans")
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { Button("Menu", systemImage: "line.3.horizontal") {}.labelStyle(.iconOnly) }
-            ToolbarItem(placement: .topBarTrailing) { Button("Add", systemImage: "plus") { if let id = store.plans.first?.id { store.addDay(to: id) } }.labelStyle(.iconOnly) }
+            ToolbarItem(placement: .topBarLeading) {
+                Menu {
+                    Section("Workout Plans") {
+                        ForEach(store.plans) { plan in
+                            Button {
+                                selectedPlanID = plan.id
+                            } label: {
+                                Label(plan.name, systemImage: plan.id == selectedPlan?.id ? "checkmark" : "calendar")
+                            }
+                        }
+                    }
+                    Section {
+                        Button("New Plan", systemImage: "plus") {
+                            selectedPlanID = store.createPlan()
+                        }
+                        Button("Rename Plan", systemImage: "pencil") {
+                            guard let plan = selectedPlan else { return }
+                            planNameDraft = plan.name
+                            showingRename = true
+                        }
+                        Button("Duplicate Plan", systemImage: "doc.on.doc") {
+                            guard let id = selectedPlan?.id else { return }
+                            selectedPlanID = store.duplicatePlan(id)
+                        }
+                    }
+                } label: {
+                    Image(systemName: "line.3.horizontal")
+                }
+                .accessibilityLabel("Workout plan menu")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Add", systemImage: "plus") {
+                    if let id = selectedPlan?.id { store.addDay(to: id) }
+                }
+                .labelStyle(.iconOnly)
+            }
         }
         .navigationDestination(for: PlanDayRoute.self) { route in DayEditorView(route: route) }
+        .alert("Rename Workout Plan", isPresented: $showingRename) {
+            TextField("Plan name", text: $planNameDraft)
+            Button("Cancel", role: .cancel) {}
+            Button("Save") {
+                if let id = selectedPlan?.id { store.renamePlan(id, to: planNameDraft) }
+            }
+        }
     }
 
     private func dayNumber(_ day: WorkoutDay) -> String { day.name.components(separatedBy: "—").first?.trimmingCharacters(in: .whitespaces) ?? day.name }
