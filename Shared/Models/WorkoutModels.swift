@@ -38,7 +38,8 @@ struct Exercise: Identifiable, Codable, Hashable, Sendable {
             let weight = targetWeight.formatted(.number.precision(.fractionLength(0...1)))
             return "\(weight) lb · \(hold)"
         }
-        return "\(targetWeight.formatted(.number.precision(.fractionLength(0...1)))) lb × \(targetReps)"
+        let reps = "\(targetReps)" + (isPerSide ? " / side" : "")
+        return "\(targetWeight.formatted(.number.precision(.fractionLength(0...1)))) lb × \(reps)"
     }
 }
 

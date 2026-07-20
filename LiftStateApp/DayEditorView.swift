@@ -284,7 +284,6 @@ struct ExerciseEditorView: View {
                     } else {
                         exercise.duration = nil
                         exercise.targetReps = exercise.targetReps > 0 ? exercise.targetReps : 8
-                        exercise.isPerSide = false
                     }
                 }
             )) {
@@ -308,6 +307,7 @@ struct ExerciseEditorView: View {
                     EndAlignedWeightField(value: $exercise.targetWeight, placeholder: "lb")
                         .frame(width: 110, height: 30)
                 }
+                Toggle("Per side", isOn: $exercise.isPerSide)
             }
             TextField("Notes", text: $exercise.notes, axis: .vertical)
         }
