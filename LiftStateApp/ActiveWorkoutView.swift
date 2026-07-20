@@ -14,6 +14,7 @@ struct ActiveWorkoutView: View {
                 Group {
                     if session.snapshot.phase == .completed { completionView }
                     else if page == 1 { sessionHistoryView }
+                    else if isTimedExercise { timedExerciseView }
                     else if page == 2 || session.snapshot.phase == .resting { restView }
                     else { exerciseView }
                 }
@@ -112,6 +113,43 @@ struct ActiveWorkoutView: View {
         }
     }
 
+    private var timedExerciseView: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Text("TIMED STRETCH").font(.caption.bold()).foregroundStyle(LiftTheme.green)
+            Text(session.currentExercise?.name ?? "Timed Exercise")
+                .font(.largeTitle.bold())
+                .multilineTextAlignment(.center)
+            Text("Round \(session.snapshot.currentRound) of \(session.currentBlock?.rounds ?? 0)")
+                .foregroundStyle(.secondary)
+            Text(durationString(session.remainingTime))
+                .font(.system(size: 78, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(LiftTheme.green)
+            if let exercise = session.currentExercise, exercise.targetWeight > 0 {
+                Text("\(exercise.targetWeight.formatted()) lb" + (exercise.isPerSide ? " · per side" : ""))
+                    .font(.title3.bold())
+            } else if session.currentExercise?.isPerSide == true {
+                Text("Per side").font(.title3.bold())
+            }
+            if let next = session.nextExercise {
+                Text("Up next").foregroundStyle(.secondary)
+                LiftCard {
+                    Text(next.name).font(.title2.bold())
+                    Text(next.prescription).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            HStack {
+                Button("Complete", systemImage: "checkmark") { session.completeCurrent() }
+                Spacer()
+                Button("+\(addTimeSeconds) sec", systemImage: "plus") { session.addTime(Double(addTimeSeconds)) }
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(LiftTheme.green)
+        }
+    }
+
     private var completionView: some View {
         VStack(spacing: 20) {
             Spacer()
@@ -152,6 +190,9 @@ struct ActiveWorkoutView: View {
     }
 
     private var exerciseCode: String { session.currentBlock?.kind == .superset ? "A\(session.snapshot.currentExerciseIndex + 1)" : "A" }
+    private var isTimedExercise: Bool {
+        session.snapshot.phase != .resting && session.currentExercise?.duration != nil && session.snapshot.timerEndDate != nil
+    }
     private var progressLabel: String {
         let kind = session.currentBlock?.kind == .superset ? "SUPERSET" : "WORK SET"
         return "\(kind) ROUND \(session.snapshot.currentRound) OF \(session.currentBlock?.rounds ?? 0)"

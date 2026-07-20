@@ -37,4 +37,18 @@ final class WorkoutSessionTests: XCTestCase {
         session.addTime(30, now: start)
         XCTAssertEqual(session.snapshot.timerEndDate, start.addingTimeInterval(90))
     }
+
+    func testTimedStretchStartsTimerRegardlessOfBlockType() {
+        let start = Date(timeIntervalSince1970: 3_000)
+        let stretch = Exercise(name: "Weighted Stretch", targetReps: 0, targetWeight: 25, duration: 45)
+        let day = WorkoutDay(name: "Mobility", blocks: [
+            ExerciseBlock(kind: .straightSets, exercises: [stretch], rounds: 1, restSeconds: 0)
+        ])
+        let session = WorkoutSession(planName: "Test", day: day, now: start)
+
+        XCTAssertEqual(session.snapshot.phase, .exerciseActive)
+        XCTAssertEqual(session.snapshot.timerEndDate, start.addingTimeInterval(45))
+        session.timerDidExpire(now: start.addingTimeInterval(45))
+        XCTAssertEqual(session.snapshot.phase, .completed)
+    }
 }

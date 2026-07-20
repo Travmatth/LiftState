@@ -36,6 +36,7 @@ private struct WorkoutPage: View {
             Button { model.command(snapshot.phase == .resting ? "skip" : "complete") } label: {
                 Group {
                     if snapshot.phase == .resting { restContent }
+                    else if model.currentExercise?.duration != nil { timedExerciseContent }
                     else { exerciseContent }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -80,6 +81,33 @@ private struct WorkoutPage: View {
                     .font(.system(size: 42, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(.green)
+            }
+            Spacer(minLength: 5)
+            nextCard
+        }
+        .padding(.horizontal, 4)
+        .padding(.bottom, 8)
+    }
+
+    private var timedExerciseContent: some View {
+        VStack(spacing: 2) {
+            Text(model.currentExercise?.name ?? "TIMED STRETCH")
+                .font(.subheadline.bold())
+                .foregroundStyle(.green)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let end = snapshot.timerEndDate {
+                Text(timer(end))
+                    .font(.system(size: 42, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.green)
+            }
+            if let exercise = model.currentExercise, exercise.targetWeight > 0 {
+                Text("\(exercise.targetWeight.formatted()) lb" + (exercise.isPerSide ? " · per side" : ""))
+                    .font(.caption.bold())
+            } else if model.currentExercise?.isPerSide == true {
+                Text("Per side").font(.caption.bold())
             }
             Spacer(minLength: 5)
             nextCard

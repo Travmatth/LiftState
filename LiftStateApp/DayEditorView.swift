@@ -165,6 +165,24 @@ struct ExerciseEditorView: View {
     var body: some View {
         Form {
             TextField("Exercise name", text: $exercise.name)
+            Picker("Format", selection: Binding(
+                get: { exercise.duration != nil },
+                set: { isTimed in
+                    if isTimed {
+                        exercise.duration = 45
+                        exercise.targetReps = 0
+                    } else {
+                        exercise.duration = nil
+                        exercise.targetReps = exercise.targetReps > 0 ? exercise.targetReps : 8
+                        exercise.isPerSide = false
+                    }
+                }
+            )) {
+                Text("Weight & Reps").tag(false)
+                Text("Timed Stretch").tag(true)
+            }
+            .pickerStyle(.segmented)
+
             if exercise.duration != nil {
                 Stepper("Hold duration: \(Int(exercise.duration ?? 0)) sec", value: Binding(
                     get: { exercise.duration ?? 45 }, set: { exercise.duration = $0 }

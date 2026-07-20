@@ -65,9 +65,10 @@ final class WorkoutSession {
 
     func completeCurrent(actualReps: Int? = nil, weight: Double? = nil, now: Date = .now) {
         guard snapshot.phase == .exerciseReady || snapshot.phase == .exerciseActive,
-              let exercise = currentExercise, let block = currentBlock else { return }
+              let exercise = currentExercise, currentBlock != nil else { return }
 
-        if block.kind == .timed {
+        if exercise.duration != nil {
+            snapshot.timerEndDate = nil
             advanceAfterExercise(now: now)
             return
         }
@@ -82,7 +83,7 @@ final class WorkoutSession {
     }
 
     func timerDidExpire(now: Date = .now) {
-        guard snapshot.phase == .resting || currentBlock?.kind == .timed else { return }
+        guard snapshot.phase == .resting || currentExercise?.duration != nil else { return }
         snapshot.timerEndDate = nil
         if snapshot.phase == .resting { snapshot.phase = .exerciseReady }
         else { advanceAfterExercise(now: now) }
@@ -142,7 +143,7 @@ final class WorkoutSession {
     }
 
     private func startTimedExerciseIfNeeded(now: Date) {
-        guard currentBlock?.kind == .timed, let duration = currentExercise?.duration else { return }
+        guard let duration = currentExercise?.duration else { return }
         snapshot.phase = .exerciseActive
         snapshot.timerEndDate = now.addingTimeInterval(duration)
     }
