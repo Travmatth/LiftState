@@ -169,7 +169,7 @@ struct DayEditorView: View {
             .navigationTitle(store.plans[planIndex].days[dayIndex].name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button(isEditingDay ? "Save" : "Edit") {
                         withAnimation(.snappy) { isEditingDay.toggle() }
                     }
