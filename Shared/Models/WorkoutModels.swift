@@ -7,6 +7,33 @@ enum WorkoutPhase: String, Codable, Sendable {
     case completed
 }
 
+enum ProgressionIntent: String, Codable, CaseIterable, Identifiable, Sendable {
+    case decrease, maintain, increase
+
+    var id: Self { self }
+    var title: String {
+        switch self {
+        case .decrease: "Go down"
+        case .maintain: "Stay"
+        case .increase: "Go up"
+        }
+    }
+    var shortTitle: String {
+        switch self {
+        case .decrease: "Down"
+        case .maintain: "Stay"
+        case .increase: "Up"
+        }
+    }
+    var systemImage: String {
+        switch self {
+        case .decrease: "arrow.down"
+        case .maintain: "equal"
+        case .increase: "arrow.up"
+        }
+    }
+}
+
 enum BlockKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case straightSets
     case superset
@@ -78,6 +105,7 @@ struct CompletedSet: Identifiable, Codable, Hashable, Sendable {
     var completedAt = Date()
     var rpe: Double?
     var note: String?
+    var progression: ProgressionIntent?
 }
 
 struct WorkoutRecord: Identifiable, Codable, Hashable, Sendable {

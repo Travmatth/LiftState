@@ -44,7 +44,9 @@ Most lifting apps focus on recording what happened after the fact. LiftState is 
 ### Stay informed on iPhone
 
 - Follow the active workout in a large, gym-friendly interface.
+- Adjust today's weight quickly and tag an exercise to go down, stay, or go up next time.
 - Keep workout state visible in a Lock Screen and Dynamic Island Live Activity.
+- Complete sets, skip rest, or add time directly from the Lock Screen Live Activity.
 - Resume an interrupted workout after relaunching the app.
 - Review dated workout history, completed sets, volume, and previous performance.
 
@@ -130,7 +132,6 @@ LiftState is an active MVP. The core plan editor, workout engine, Watch controll
 Not yet complete:
 
 - Writing completed workouts to HealthKit
-- Interactive Live Activity actions through App Intents
 - A watch-face complication
 - Cloud synchronization and backup
 - Circuits, substitutions, and automatic progression

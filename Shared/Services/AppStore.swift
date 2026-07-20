@@ -13,6 +13,7 @@ final class AppStore {
     private let sessionURL: URL
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
+    private var liveActivityCommandObserver: NSObjectProtocol?
 
     init(directory: URL? = nil) {
         let base = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -26,6 +27,17 @@ final class AppStore {
             .sorted { $0.completedAt > $1.completedAt }
         if let snapshot = load(SessionSnapshot.self, from: sessionURL), snapshot.phase != .completed {
             attach(WorkoutSession(snapshot: snapshot))
+        }
+        liveActivityCommandObserver = NotificationCenter.default.addObserver(
+            forName: .workoutLiveActivityCommand,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            let command = notification.userInfo?["command"] as? String
+            let sessionID = notification.userInfo?["sessionID"] as? String
+            Task { @MainActor [weak self] in
+                self?.handleWorkoutCommand(command, sessionID: sessionID)
+            }
         }
     }
 
@@ -187,6 +199,17 @@ final class AppStore {
         }
         PhoneConnectivity.shared.send(session.snapshot)
 #endif
+    }
+
+    private func handleWorkoutCommand(_ command: String?, sessionID: String?) {
+        guard let session = activeSession,
+              session.snapshot.sessionID.uuidString == sessionID else { return }
+        switch command {
+        case "complete": session.completeCurrent()
+        case "skip": session.skipTimer()
+        case "add30": session.addTime(30)
+        default: break
+        }
     }
 
     private func savePlans() { save(plans, to: plansURL) }

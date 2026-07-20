@@ -12,6 +12,7 @@ struct SessionSnapshot: Codable, Hashable, Sendable {
     var phase: WorkoutPhase
     var timerEndDate: Date?
     var completedSets: [CompletedSet]
+    var progressionByExerciseID: [UUID: ProgressionIntent]?
 }
 
 @MainActor @Observable
@@ -57,6 +58,30 @@ final class WorkoutSession {
         return max(0, end.timeIntervalSinceNow)
     }
 
+    var currentProgression: ProgressionIntent? {
+        guard let exerciseID = currentExercise?.id else { return nil }
+        return snapshot.progressionByExerciseID?[exerciseID]
+    }
+
+    func setCurrentWeight(_ weight: Double) {
+        guard snapshot.day.blocks.indices.contains(snapshot.currentBlockIndex),
+              snapshot.day.blocks[snapshot.currentBlockIndex].exercises.indices.contains(snapshot.currentExerciseIndex) else { return }
+        snapshot.day.blocks[snapshot.currentBlockIndex].exercises[snapshot.currentExerciseIndex].targetWeight = max(0, weight)
+        changed()
+    }
+
+    func adjustCurrentWeight(by amount: Double) {
+        setCurrentWeight((currentExercise?.targetWeight ?? 0) + amount)
+    }
+
+    func setCurrentProgression(_ progression: ProgressionIntent?) {
+        guard let exerciseID = currentExercise?.id else { return }
+        var selections = snapshot.progressionByExerciseID ?? [:]
+        selections[exerciseID] = progression
+        snapshot.progressionByExerciseID = selections
+        changed()
+    }
+
     func beginSet() {
         guard snapshot.phase == .exerciseReady else { return }
         snapshot.phase = .exerciseActive
@@ -77,7 +102,8 @@ final class WorkoutSession {
             exerciseID: exercise.id, exerciseName: exercise.name,
             blockIndex: snapshot.currentBlockIndex, round: snapshot.currentRound,
             targetReps: exercise.targetReps, actualReps: actualReps ?? exercise.targetReps,
-            weight: weight ?? exercise.targetWeight, completedAt: now
+            weight: weight ?? exercise.targetWeight, completedAt: now,
+            progression: currentProgression
         ))
         advanceAfterExercise(now: now)
     }

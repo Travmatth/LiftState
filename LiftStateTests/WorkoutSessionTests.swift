@@ -65,4 +65,23 @@ final class WorkoutSessionTests: XCTestCase {
         XCTAssertEqual(record.completedAt, workoutCompletedAt)
         XCTAssertEqual(record.sets.first?.completedAt, setCompletedAt)
     }
+
+    func testInWorkoutWeightAdjustmentIsLogged() {
+        let session = WorkoutSession(planName: "Test", day: WorkoutPlan.sample.days[1])
+
+        session.setCurrentWeight(237.5)
+        XCTAssertEqual(session.currentExercise?.targetWeight, 237.5)
+        session.completeCurrent()
+
+        XCTAssertEqual(session.snapshot.completedSets.first?.weight, 237.5)
+    }
+
+    func testProgressionIntentIsStoredWithCompletedSet() {
+        let session = WorkoutSession(planName: "Test", day: WorkoutPlan.sample.days[1])
+
+        session.setCurrentProgression(.increase)
+        session.completeCurrent()
+
+        XCTAssertEqual(session.snapshot.completedSets.first?.progression, .increase)
+    }
 }

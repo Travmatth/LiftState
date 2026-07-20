@@ -22,6 +22,7 @@
 		A013 /* LiftStateWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = P002 /* LiftStateWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A014 /* LiftStateWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = P003 /* LiftStateWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F008 /* Assets.xcassets */; };
+		A016 /* WorkoutLiveActivityIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F016 /* WorkoutLiveActivityIntents.swift */; };
 		T001 /* WorkoutSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F040 /* WorkoutSessionTests.swift */; };
 		T002 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F050 /* XCTest.framework */; };
 		W001 /* LiftStateWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020 /* LiftStateWatchApp.swift */; };
@@ -33,6 +34,7 @@
 		X001 /* LiftStateWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F030 /* LiftStateWidgets.swift */; };
 		X002 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* WorkoutModels.swift */; };
 		X003 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* WorkoutActivityAttributes.swift */; };
+		X004 /* WorkoutLiveActivityIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F016 /* WorkoutLiveActivityIntents.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,6 +101,7 @@
 		F013 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
 		F014 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		F015 /* PhoneConnectivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneConnectivity.swift; sourceTree = "<group>"; };
+		F016 /* WorkoutLiveActivityIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivityIntents.swift; sourceTree = "<group>"; };
 		F020 /* LiftStateWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWatchApp.swift; sourceTree = "<group>"; };
 		F021 /* WatchWorkoutModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWorkoutModel.swift; sourceTree = "<group>"; };
 		F022 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
@@ -203,6 +206,7 @@
 				F012 /* AppStore.swift */,
 				F014 /* LiveActivityManager.swift */,
 				F015 /* PhoneConnectivity.swift */,
+				F016 /* WorkoutLiveActivityIntents.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -430,6 +434,7 @@
 				A010 /* WorkoutActivityAttributes.swift in Sources */,
 				A011 /* LiveActivityManager.swift in Sources */,
 				A012 /* PhoneConnectivity.swift in Sources */,
+				A016 /* WorkoutLiveActivityIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -460,6 +465,7 @@
 				X001 /* LiftStateWidgets.swift in Sources */,
 				X002 /* WorkoutModels.swift in Sources */,
 				X003 /* WorkoutActivityAttributes.swift in Sources */,
+				X004 /* WorkoutLiveActivityIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

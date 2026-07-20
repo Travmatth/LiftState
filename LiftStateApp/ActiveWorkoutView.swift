@@ -5,6 +5,8 @@ struct ActiveWorkoutView: View {
     @Bindable var session: WorkoutSession
     @State private var showingFinish = false
     @State private var showingDiscard = false
+    @State private var showingWeightEditor = false
+    @State private var weightDraft = ""
     @State private var page = 0
     @AppStorage("addTimeSeconds") private var addTimeSeconds = 30
 
@@ -51,6 +53,19 @@ struct ActiveWorkoutView: View {
             } message: {
                 Text("Completed sets and workout progress will not be saved.")
             }
+            .alert("Set Today's Weight", isPresented: $showingWeightEditor) {
+                TextField("Weight", text: $weightDraft)
+                    .keyboardType(.decimalPad)
+                Button("Cancel", role: .cancel) {}
+                Button("Save") {
+                    let normalized = weightDraft.replacingOccurrences(of: ",", with: ".")
+                    if let weight = Double(normalized), weight >= 0 {
+                        session.setCurrentWeight(weight)
+                    }
+                }
+            } message: {
+                Text("This changes the active workout only. Tap the weight whenever you need to adjust it.")
+            }
         }
     }
 
@@ -68,10 +83,17 @@ struct ActiveWorkoutView: View {
                     Text("Set \(session.snapshot.currentRound) of \(session.currentBlock?.rounds ?? 0)").foregroundStyle(.secondary)
                     Text(session.currentExercise?.prescription ?? "")
                         .font(.system(size: 40, weight: .semibold, design: .rounded)).padding(.vertical, 6)
+                    weightControls
                     if let previous = previousResult {
                         Text("Last time: \(previous.weight.formatted()) lb × \(previous.actualReps)")
                             .font(.subheadline).foregroundStyle(.secondary)
+                        if let progression = previous.progression {
+                            Label("Last note: \(progression.title)", systemImage: progression.systemImage)
+                                .font(.subheadline.bold())
+                                .foregroundStyle(progressionColor(progression))
+                        }
                     }
+                    progressionControls
                     Button { session.completeCurrent() } label: {
                         Label("Complete Set", systemImage: "checkmark.circle")
                             .font(.headline).frame(maxWidth: .infinity).padding(12)
@@ -86,6 +108,93 @@ struct ActiveWorkoutView: View {
                 Text("THEN").font(.caption.bold()).foregroundStyle(.secondary)
                 LiftCard { HStack { Text("Rest"); Spacer(); Text("\(Int(session.currentBlock?.restSeconds ?? 0) / 60):\(String(format: "%02d", Int(session.currentBlock?.restSeconds ?? 0) % 60))") } }
             }
+        }
+    }
+
+    private var weightControls: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text("TODAY'S WEIGHT")
+                .font(.caption2.bold())
+                .foregroundStyle(.secondary)
+            HStack(spacing: 0) {
+                Button { session.adjustCurrentWeight(by: -5) } label: {
+                    Image(systemName: "minus")
+                        .frame(width: 58, height: 48)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled((session.currentExercise?.targetWeight ?? 0) == 0)
+                .accessibilityLabel("Decrease weight by 5 pounds")
+
+                Divider().frame(height: 28)
+
+                Button {
+                    weightDraft = session.currentExercise?.targetWeight.formatted(.number.precision(.fractionLength(0...1))) ?? "0"
+                    showingWeightEditor = true
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 5) {
+                        Text(session.currentExercise?.targetWeight.formatted(.number.precision(.fractionLength(0...1))) ?? "0")
+                            .font(.title2.bold().monospacedDigit())
+                        Text("lb").font(.subheadline.bold()).foregroundStyle(.secondary)
+                        Image(systemName: "pencil").font(.caption).foregroundStyle(LiftTheme.blue)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Edit today's weight")
+
+                Divider().frame(height: 28)
+
+                Button { session.adjustCurrentWeight(by: 5) } label: {
+                    Image(systemName: "plus")
+                        .frame(width: 58, height: 48)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Increase weight by 5 pounds")
+            }
+            .foregroundStyle(LiftTheme.blue)
+            .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+            Text("−5 / +5 for quick changes · tap the weight to type")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var progressionControls: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text("NEXT TIME")
+                .font(.caption2.bold())
+                .foregroundStyle(.secondary)
+            HStack(spacing: 7) {
+                ForEach(ProgressionIntent.allCases) { intent in
+                    let selected = session.currentProgression == intent
+                    Button { session.setCurrentProgression(selected ? nil : intent) } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: intent.systemImage).font(.subheadline.bold())
+                            Text(intent.shortTitle).font(.caption2.bold())
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 9)
+                        .foregroundStyle(selected ? .white : .secondary)
+                        .background(selected ? progressionColor(intent) : LiftTheme.raised,
+                                    in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(intent.title)
+                }
+            }
+        }
+        .padding(.top, 4)
+    }
+
+    private func progressionColor(_ intent: ProgressionIntent) -> Color {
+        switch intent {
+        case .decrease: LiftTheme.red
+        case .maintain: LiftTheme.blue
+        case .increase: LiftTheme.green
         }
     }
 
@@ -167,7 +276,10 @@ struct ActiveWorkoutView: View {
 
     private var previousResult: CompletedSet? {
         guard let id = session.currentExercise?.id else { return nil }
-        return store.history.lazy.flatMap(\.sets).first { $0.exerciseID == id }
+        return store.history.lazy
+            .flatMap(\.sets)
+            .filter { $0.exerciseID == id }
+            .max { $0.completedAt < $1.completedAt }
     }
 
     private var sessionHistoryView: some View {

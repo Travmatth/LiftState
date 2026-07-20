@@ -56,6 +56,11 @@ private struct WorkoutDetailView: View {
                         Text(set.completedAt.formatted(date: .omitted, time: .standard))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
+                        if let progression = set.progression {
+                            Label("Next time: \(progression.title)", systemImage: progression.systemImage)
+                                .font(.caption.bold())
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
@@ -74,6 +79,11 @@ struct ExerciseHistoryView: View {
         }
     }
     private var best: CompletedSet? { sessions.flatMap(\.sets).max { $0.weight < $1.weight } }
+    private var latestProgression: ProgressionIntent? {
+        sessions.lazy.compactMap { session in
+            session.sets.reversed().first { $0.progression != nil }?.progression
+        }.first
+    }
 
     var body: some View {
         ScrollView {
@@ -81,6 +91,18 @@ struct ExerciseHistoryView: View {
                 Picker("View", selection: .constant(0)) {
                     Text("History").tag(0); Text("Stats").tag(1)
                 }.pickerStyle(.segmented)
+                if let latestProgression {
+                    LiftCard {
+                        HStack {
+                            Label("Next workout", systemImage: latestProgression.systemImage)
+                                .font(.subheadline.bold())
+                            Spacer()
+                            Text(latestProgression.title)
+                                .font(.headline)
+                                .foregroundStyle(LiftTheme.blue)
+                        }
+                    }
+                }
                 LiftCard {
                     ForEach(Array(sessions.enumerated()), id: \.offset) { index, session in
                         VStack(alignment: .leading, spacing: 5) {

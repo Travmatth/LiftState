@@ -65,6 +65,7 @@ private struct WorkoutPage: View {
 
             Spacer(minLength: 5)
             nextCard
+            actionHint("Tap to complete", color: .red)
         }
         .padding(.horizontal, 4)
         .padding(.bottom, 8)
@@ -84,6 +85,7 @@ private struct WorkoutPage: View {
             }
             Spacer(minLength: 5)
             nextCard
+            actionHint("Tap to skip rest", color: .green)
         }
         .padding(.horizontal, 4)
         .padding(.bottom, 8)
@@ -111,6 +113,7 @@ private struct WorkoutPage: View {
             }
             Spacer(minLength: 5)
             nextCard
+            actionHint("Tap to complete", color: .green)
         }
         .padding(.horizontal, 4)
         .padding(.bottom, 8)
@@ -132,6 +135,14 @@ private struct WorkoutPage: View {
         .padding(.vertical, 7)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 11))
+    }
+
+    private func actionHint(_ title: String, color: Color) -> some View {
+        Label(title, systemImage: "checkmark.circle.fill")
+            .font(.system(size: 9, weight: .bold))
+            .foregroundStyle(color)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 3)
     }
 
     private func timer(_ end: Date) -> String {

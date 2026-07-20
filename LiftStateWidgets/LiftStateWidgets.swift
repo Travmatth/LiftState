@@ -1,4 +1,5 @@
 import ActivityKit
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -52,6 +53,25 @@ private struct LockScreenWorkoutView: View {
             if let next = context.state.nextName {
                 Text("Next: \(next)" + (context.state.nextPrescription.map { " · \($0)" } ?? ""))
                     .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+            }
+            if context.state.phase == .resting {
+                HStack(spacing: 10) {
+                    Button(intent: SkipRestIntent(sessionID: context.attributes.sessionID)) {
+                        Label("Skip", systemImage: "forward.fill")
+                    }
+                    Button(intent: AddRestTimeIntent(sessionID: context.attributes.sessionID)) {
+                        Label("+30 sec", systemImage: "plus")
+                    }
+                    .tint(.green)
+                }
+                .buttonStyle(.bordered)
+            } else {
+                Button(intent: CompleteSetIntent(sessionID: context.attributes.sessionID)) {
+                    Label("Complete Set", systemImage: "checkmark.circle.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.red)
             }
         }.padding()
     }
