@@ -1,5 +1,5 @@
 #if os(iOS)
-import ActivityKit
+@preconcurrency import ActivityKit
 import Foundation
 
 @MainActor
@@ -15,12 +15,16 @@ final class LiveActivityManager {
     }
 
     func update(for session: WorkoutSession) async {
-        await activity?.update(content(for: session))
+        guard let currentActivity = activity else { return }
+        let currentContent = content(for: session)
+        await currentActivity.update(currentContent)
     }
 
     func end(for session: WorkoutSession) async {
-        await activity?.end(content(for: session), dismissalPolicy: .after(.now.addingTimeInterval(60)))
+        guard let currentActivity = activity else { return }
+        let finalContent = content(for: session)
         activity = nil
+        await currentActivity.end(finalContent, dismissalPolicy: .after(.now.addingTimeInterval(60)))
     }
 
     private func content(for session: WorkoutSession) -> ActivityContent<WorkoutActivityAttributes.ContentState> {
@@ -38,4 +42,3 @@ final class LiveActivityManager {
     }
 }
 #endif
-
