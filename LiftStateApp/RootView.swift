@@ -62,6 +62,11 @@ struct ExerciseLibraryView: View {
             } label: {
                 Label(exercise.name, systemImage: "dumbbell.fill")
             }
+            .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                Button(role: .destructive) { store.deleteExercise(named: exercise.name) } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
         }
         .scrollContentBackground(.hidden).background(LiftTheme.background)
         .navigationTitle("Exercises")

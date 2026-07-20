@@ -50,6 +50,24 @@ final class AppStore {
         plans[index].days.append(WorkoutDay(name: "New Day", blocks: []))
     }
 
+    func deleteDay(_ dayID: UUID, from planID: UUID) {
+        guard let planIndex = plans.firstIndex(where: { $0.id == planID }) else { return }
+        plans[planIndex].days.removeAll { $0.id == dayID }
+    }
+
+    func deleteExercise(named name: String) {
+        for planIndex in plans.indices {
+            for dayIndex in plans[planIndex].days.indices {
+                for blockIndex in plans[planIndex].days[dayIndex].blocks.indices {
+                    plans[planIndex].days[dayIndex].blocks[blockIndex].exercises.removeAll {
+                        $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame
+                    }
+                }
+                plans[planIndex].days[dayIndex].blocks.removeAll { $0.exercises.isEmpty }
+            }
+        }
+    }
+
     func addBlock(_ kind: BlockKind, to dayID: UUID, in planID: UUID) {
         guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
               let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }) else { return }
