@@ -119,7 +119,9 @@ final class WorkoutSession {
         } else if snapshot.currentRound < block.rounds {
             snapshot.currentRound += 1
             snapshot.currentExerciseIndex = 0
-            if block.restSeconds > 0 {
+            let defaults = UserDefaults.standard
+            let autoStartRest = defaults.object(forKey: "autoStartRestEnabled") == nil || defaults.bool(forKey: "autoStartRestEnabled")
+            if block.restSeconds > 0 && autoStartRest {
                 snapshot.phase = .resting
                 snapshot.timerEndDate = now.addingTimeInterval(block.restSeconds)
             } else {

@@ -6,6 +6,7 @@ import WatchKit
 @MainActor @Observable
 final class WatchWorkoutModel: NSObject, WCSessionDelegate {
     var snapshot: SessionSnapshot?
+    private var restHapticsEnabled = true
 
     override init() {
         super.init()
@@ -39,11 +40,12 @@ final class WatchWorkoutModel: NSObject, WCSessionDelegate {
     nonisolated private func decode(_ payload: [String: Any]) {
         guard let data = payload["snapshot"] as? Data,
               let value = try? JSONDecoder().decode(SessionSnapshot.self, from: data) else { return }
+        let receivedHaptics = payload["restHapticsEnabled"] as? Bool
         Task { @MainActor in
             let wasResting = snapshot?.phase == .resting
+            restHapticsEnabled = receivedHaptics ?? restHapticsEnabled
             snapshot = value
-            if wasResting && value.phase != .resting { WKInterfaceDevice.current().play(.notification) }
+            if restHapticsEnabled && wasResting && value.phase != .resting { WKInterfaceDevice.current().play(.notification) }
         }
     }
 }
-

@@ -1,4 +1,5 @@
 import SwiftUI
+import HealthKit
 
 struct RootView: View {
     @Environment(AppStore.self) private var store
@@ -74,16 +75,132 @@ struct ExerciseLibraryView: View {
 }
 
 struct SettingsView: View {
+    @AppStorage("weightUnit") private var weightUnit = "lb"
     var body: some View {
         List {
             Section("Workout") {
-                Label("Health Access", systemImage: "heart.fill")
-                Label("Timer & Haptics", systemImage: "timer")
-                Label("Units: Pounds", systemImage: "scalemass")
+                NavigationLink {
+                    HealthAccessView()
+                } label: {
+                    Label("Health Access", systemImage: "heart.fill")
+                }
+                NavigationLink {
+                    TimerHapticsSettingsView()
+                } label: {
+                    Label("Timer & Haptics", systemImage: "timer")
+                }
+                NavigationLink {
+                    UnitsSettingsView()
+                } label: {
+                    LabeledContent {
+                        Text(weightUnit == "kg" ? "Kilograms" : "Pounds").foregroundStyle(.secondary)
+                    } label: {
+                        Label("Units", systemImage: "scalemass")
+                    }
+                }
             }
             Section("About") { LabeledContent("Version", value: "1.0") }
         }
         .scrollContentBackground(.hidden).background(LiftTheme.background)
         .navigationTitle("Settings")
+    }
+}
+
+private struct HealthAccessView: View {
+    @State private var status = "Not requested"
+    @State private var requesting = false
+    private let healthStore = HKHealthStore()
+
+    var body: some View {
+        Form {
+            Section {
+                Label(status, systemImage: status == "Access requested" ? "checkmark.circle.fill" : "heart")
+                    .foregroundStyle(status == "Access requested" ? LiftTheme.green : .primary)
+                Button {
+                    requestAccess()
+                } label: {
+                    HStack {
+                        Text("Request Health Access")
+                        Spacer()
+                        if requesting { ProgressView() }
+                    }
+                }.disabled(requesting || !HKHealthStore.isHealthDataAvailable())
+            } footer: {
+                Text("LiftState uses HealthKit only to save completed workouts. Plans and set history remain in LiftState.")
+            }
+        }
+        .scrollContentBackground(.hidden).background(LiftTheme.background)
+        .navigationTitle("Health Access")
+        .onAppear { refreshStatus() }
+    }
+
+    private func refreshStatus() {
+        guard HKHealthStore.isHealthDataAvailable() else { status = "Health data unavailable"; return }
+        switch healthStore.authorizationStatus(for: .workoutType()) {
+        case .sharingAuthorized: status = "Workout saving allowed"
+        case .sharingDenied: status = "Workout saving not allowed"
+        case .notDetermined: status = "Not requested"
+        @unknown default: status = "Unknown"
+        }
+    }
+
+    private func requestAccess() {
+        requesting = true
+        let workout = HKObjectType.workoutType()
+        healthStore.requestAuthorization(toShare: [workout], read: [workout]) { _, _ in
+            DispatchQueue.main.async {
+                requesting = false
+                refreshStatus()
+                if status == "Not requested" { status = "Access requested" }
+            }
+        }
+    }
+}
+
+private struct TimerHapticsSettingsView: View {
+    @AppStorage("restHapticsEnabled") private var restHapticsEnabled = true
+    @AppStorage("autoStartRestEnabled") private var autoStartRestEnabled = true
+    @AppStorage("timerSoundEnabled") private var timerSoundEnabled = true
+    @AppStorage("addTimeSeconds") private var addTimeSeconds = 30
+
+    var body: some View {
+        Form {
+            Section("Rest Timer") {
+                Toggle("Start automatically", isOn: $autoStartRestEnabled)
+                Toggle("Haptic at zero", isOn: $restHapticsEnabled)
+                Toggle("Sound at zero", isOn: $timerSoundEnabled)
+            }
+            Section("Add Time Button") {
+                Picker("Amount", selection: $addTimeSeconds) {
+                    Text("15 seconds").tag(15)
+                    Text("30 seconds").tag(30)
+                    Text("60 seconds").tag(60)
+                }
+            }
+        }
+        .scrollContentBackground(.hidden).background(LiftTheme.background)
+        .navigationTitle("Timer & Haptics")
+    }
+}
+
+private struct UnitsSettingsView: View {
+    @AppStorage("weightUnit") private var weightUnit = "lb"
+    var body: some View {
+        List {
+            unitRow("Pounds", value: "lb")
+            unitRow("Kilograms", value: "kg")
+        }
+        .scrollContentBackground(.hidden).background(LiftTheme.background)
+        .navigationTitle("Units")
+    }
+
+    private func unitRow(_ title: String, value: String) -> some View {
+        Button { weightUnit = value } label: {
+            HStack {
+                Text(title).foregroundStyle(.primary)
+                Spacer()
+                if weightUnit == value { Image(systemName: "checkmark").foregroundStyle(LiftTheme.blue) }
+            }
+        }
     }
 }

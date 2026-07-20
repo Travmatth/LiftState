@@ -15,7 +15,9 @@ final class PhoneConnectivity: NSObject, WCSessionDelegate {
 
     func send(_ snapshot: SessionSnapshot) {
         guard let data = try? JSONEncoder().encode(snapshot) else { return }
-        try? WCSession.default.updateApplicationContext(["snapshot": data])
+        let defaults = UserDefaults.standard
+        let haptics = defaults.object(forKey: "restHapticsEnabled") == nil || defaults.bool(forKey: "restHapticsEnabled")
+        try? WCSession.default.updateApplicationContext(["snapshot": data, "restHapticsEnabled": haptics])
     }
 
     nonisolated func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
@@ -27,4 +29,3 @@ final class PhoneConnectivity: NSObject, WCSessionDelegate {
     }
 }
 #endif
-

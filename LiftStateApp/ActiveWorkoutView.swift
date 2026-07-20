@@ -5,6 +5,7 @@ struct ActiveWorkoutView: View {
     @Bindable var session: WorkoutSession
     @State private var showingFinish = false
     @State private var page = 0
+    @AppStorage("addTimeSeconds") private var addTimeSeconds = 30
 
     var body: some View {
         NavigationStack {
@@ -97,7 +98,7 @@ struct ActiveWorkoutView: View {
             HStack {
                 Button("Skip", systemImage: "forward.fill") { session.skipTimer() }
                 Spacer()
-                Button("+30 sec", systemImage: "plus") { session.addTime(30) }
+                Button("+\(addTimeSeconds) sec", systemImage: "plus") { session.addTime(Double(addTimeSeconds)) }
             }
             .buttonStyle(.borderedProminent).tint(LiftTheme.green)
         }
