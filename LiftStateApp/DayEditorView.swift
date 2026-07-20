@@ -9,6 +9,7 @@ struct DayEditorView: View {
     @State private var targetBlockID: UUID?
     @State private var editingExerciseID: UUID?
     @State private var exerciseDraft = Exercise(name: "New Exercise", targetReps: 8, targetWeight: 0)
+    @State private var isEditingDay = false
 
     private var planIndex: Int? { store.plans.firstIndex { $0.id == route.planID } }
     private var dayIndex: Int? {
@@ -24,10 +25,15 @@ struct DayEditorView: View {
                 VStack(spacing: 14) {
                     VStack(alignment: .leading, spacing: 7) {
                         Text("DAY NAME").font(.caption.bold()).foregroundStyle(.secondary)
-                        TextField("e.g. Day 4 — Upper Body", text: $store.plans[planIndex].days[dayIndex].name)
-                            .font(.title3.bold())
-                            .textInputAutocapitalization(.words)
-                            .submitLabel(.done)
+                        if isEditingDay {
+                            TextField("e.g. Day 4 — Upper Body", text: $store.plans[planIndex].days[dayIndex].name)
+                                .font(.title3.bold())
+                                .textInputAutocapitalization(.words)
+                                .submitLabel(.done)
+                        } else {
+                            Text(store.plans[planIndex].days[dayIndex].name)
+                                .font(.title3.bold())
+                        }
                     }
                     .padding(16)
                     .background(LiftTheme.card, in: RoundedRectangle(cornerRadius: 14))
@@ -44,135 +50,132 @@ struct DayEditorView: View {
                             }.padding(12)
                             Divider().overlay(.white.opacity(0.08))
                             ForEach(Array($block.exercises.enumerated()), id: \.element.id) { exerciseIndex, $exercise in
-                                SwipeLeftToDelete(label: exercise.name) {
-                                    withAnimation {
-                                        store.deleteExercise(
-                                            exercise.id,
-                                            from: block.id,
-                                            in: route.dayID,
-                                            planID: route.planID
-                                        )
-                                    }
-                                } content: {
-                                    Button {
-                                        targetBlockID = block.id
-                                        editingExerciseID = exercise.id
-                                        exerciseDraft = exercise
-                                        showingExerciseEditor = true
-                                    } label: {
-                                        HStack(spacing: 10) {
-                                            Text(block.kind == .superset ? "A\(exerciseIndex + 1)" : "\(exerciseIndex + 1)")
-                                                .font(.subheadline.bold()).foregroundStyle(block.kind == .superset ? LiftTheme.red : .secondary)
-                                                .frame(width: 28)
-                                            VStack(alignment: .leading, spacing: 3) {
-                                                Text(exercise.name).font(.headline)
-                                                Text("\(block.rounds) × \(exercise.prescription)").font(.caption).foregroundStyle(.secondary)
-                                            }
-                                            Spacer()
-                                            Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
+                                if isEditingDay {
+                                    SwipeLeftToDelete(label: exercise.name) {
+                                        withAnimation {
+                                            store.deleteExercise(
+                                                exercise.id,
+                                                from: block.id,
+                                                in: route.dayID,
+                                                planID: route.planID
+                                            )
                                         }
-                                        .padding(12)
-                                        .background(LiftTheme.card)
+                                    } content: {
+                                        exerciseRow(exercise, index: exerciseIndex, block: block, isEditable: true)
                                     }
-                                    .buttonStyle(.plain)
+                                } else {
+                                    exerciseRow(exercise, index: exerciseIndex, block: block, isEditable: false)
                                 }
                                 if exerciseIndex < block.exercises.count - 1 { Divider().padding(.leading, 50) }
                             }
-                            Button {
-                                targetBlockID = block.id
-                                editingExerciseID = nil
-                                exerciseDraft = Exercise(
-                                    name: block.kind == .timed ? "New Timed Exercise" : "New Exercise",
-                                    targetReps: block.kind == .timed ? 0 : 8,
-                                    targetWeight: 0,
-                                    duration: block.kind == .timed ? 45 : nil
-                                )
-                                showingExerciseEditor = true
-                            } label: {
-                                Label("Add Exercise", systemImage: "plus").font(.caption.bold())
-                                    .frame(maxWidth: .infinity).padding(.vertical, 9)
-                            }
-                            Divider().overlay(.white.opacity(0.08))
-                            HStack(spacing: 12) {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text("ROUNDS")
-                                        .font(.caption2.bold())
-                                        .foregroundStyle(.secondary)
-                                    HStack(spacing: 0) {
-                                        Button {
-                                            block.rounds = max(1, block.rounds - 1)
-                                        } label: {
-                                            Image(systemName: "minus")
-                                                .frame(width: 44, height: 40, alignment: .center)
-                                                .contentShape(Rectangle())
-                                        }
-                                        .buttonStyle(.plain)
-                                        .disabled(block.rounds == 1)
-
-                                        Text("\(block.rounds)")
-                                            .font(.subheadline.bold().monospacedDigit())
-                                            .frame(minWidth: 38, minHeight: 40, alignment: .center)
-
-                                        Button {
-                                            block.rounds = min(20, block.rounds + 1)
-                                        } label: {
-                                            Image(systemName: "plus")
-                                                .frame(width: 44, height: 40, alignment: .center)
-                                                .contentShape(Rectangle())
-                                        }
-                                        .buttonStyle(.plain)
-                                        .disabled(block.rounds == 20)
-                                    }
-                                    .frame(height: 40, alignment: .center)
-                                    .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
+                            if isEditingDay {
+                                Button {
+                                    targetBlockID = block.id
+                                    editingExerciseID = nil
+                                    exerciseDraft = Exercise(
+                                        name: block.kind == .timed ? "New Timed Exercise" : "New Exercise",
+                                        targetReps: block.kind == .timed ? 0 : 8,
+                                        targetWeight: 0,
+                                        duration: block.kind == .timed ? 45 : nil
+                                    )
+                                    showingExerciseEditor = true
+                                } label: {
+                                    Label("Add Exercise", systemImage: "plus").font(.caption.bold())
+                                        .frame(maxWidth: .infinity).padding(.vertical, 9)
                                 }
-
-                                Spacer(minLength: 8)
-                                if block.kind != .timed {
-                                    VStack(alignment: .trailing, spacing: 6) {
-                                        Text("REST")
+                                Divider().overlay(.white.opacity(0.08))
+                                HStack(spacing: 12) {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text("ROUNDS")
                                             .font(.caption2.bold())
                                             .foregroundStyle(.secondary)
-                                        Menu {
-                                            ForEach([0, 30, 45, 60, 90, 120, 180], id: \.self) { value in
-                                                Button(value == 0 ? "No rest" : "\(value) sec") {
-                                                    block.restSeconds = Double(value)
+                                        HStack(spacing: 0) {
+                                            Button {
+                                                block.rounds = max(1, block.rounds - 1)
+                                            } label: {
+                                                Image(systemName: "minus")
+                                                    .frame(width: 44, height: 40, alignment: .center)
+                                                    .contentShape(Rectangle())
+                                            }
+                                            .buttonStyle(.plain)
+                                            .disabled(block.rounds == 1)
+
+                                            Text("\(block.rounds)")
+                                                .font(.subheadline.bold().monospacedDigit())
+                                                .frame(minWidth: 38, minHeight: 40, alignment: .center)
+
+                                            Button {
+                                                block.rounds = min(20, block.rounds + 1)
+                                            } label: {
+                                                Image(systemName: "plus")
+                                                    .frame(width: 44, height: 40, alignment: .center)
+                                                    .contentShape(Rectangle())
+                                            }
+                                            .buttonStyle(.plain)
+                                            .disabled(block.rounds == 20)
+                                        }
+                                        .frame(height: 40, alignment: .center)
+                                        .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
+                                    }
+
+                                    Spacer(minLength: 8)
+                                    if block.kind != .timed {
+                                        VStack(alignment: .trailing, spacing: 6) {
+                                            Text("REST")
+                                                .font(.caption2.bold())
+                                                .foregroundStyle(.secondary)
+                                            Menu {
+                                                ForEach([0, 30, 45, 60, 90, 120, 180], id: \.self) { value in
+                                                    Button(value == 0 ? "No rest" : "\(value) sec") {
+                                                        block.restSeconds = Double(value)
+                                                    }
                                                 }
+                                            } label: {
+                                                HStack(spacing: 6) {
+                                                    Text(block.restSeconds == 0 ? "None" : "\(Int(block.restSeconds)) sec")
+                                                    Image(systemName: "chevron.up.chevron.down")
+                                                        .font(.caption2)
+                                                }
+                                                .font(.subheadline.bold())
+                                                .frame(height: 34)
+                                                .padding(.horizontal, 12)
+                                                .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
                                             }
-                                        } label: {
-                                            HStack(spacing: 6) {
-                                                Text(block.restSeconds == 0 ? "None" : "\(Int(block.restSeconds)) sec")
-                                                Image(systemName: "chevron.up.chevron.down")
-                                                    .font(.caption2)
-                                            }
-                                            .font(.subheadline.bold())
-                                            .frame(height: 34)
-                                            .padding(.horizontal, 12)
-                                            .background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 10))
                                         }
                                     }
                                 }
+                                .padding(12)
                             }
-                            .padding(12)
                         }
                         .background(LiftTheme.card, in: RoundedRectangle(cornerRadius: 14))
                     }
-                    Button { showingBlockTypes = true } label: {
-                        Label("Add Block", systemImage: "plus")
-                            .frame(maxWidth: .infinity).padding(12).background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 12))
+                    if isEditingDay {
+                        Button { showingBlockTypes = true } label: {
+                            Label("Add Block", systemImage: "plus")
+                                .frame(maxWidth: .infinity).padding(12).background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    } else {
+                        Button {
+                            store.start(plan: plan, day: store.plans[planIndex].days[dayIndex])
+                        } label: {
+                            Label("Start Workout", systemImage: "play.fill").font(.headline)
+                                .frame(maxWidth: .infinity).padding(14)
+                        }
+                        .buttonStyle(.borderedProminent)
                     }
-                    Button {
-                        store.start(plan: plan, day: store.plans[planIndex].days[dayIndex])
-                    } label: {
-                        Label("Start Workout", systemImage: "play.fill").font(.headline)
-                            .frame(maxWidth: .infinity).padding(14)
-                    }
-                    .buttonStyle(.borderedProminent)
                 }
                 .padding(16)
             }.background(LiftTheme.background)
             .navigationTitle(store.plans[planIndex].days[dayIndex].name)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(isEditingDay ? "Save" : "Edit") {
+                        withAnimation(.snappy) { isEditingDay.toggle() }
+                    }
+                    .fontWeight(isEditingDay ? .semibold : .regular)
+                }
+            }
             .confirmationDialog("Block Type", isPresented: $showingBlockTypes) {
                 ForEach(BlockKind.allCases) { kind in
                     Button(kind.title) { store.addBlock(kind, to: route.dayID, in: route.planID) }
@@ -229,6 +232,39 @@ struct DayEditorView: View {
             }
         } else {
             ContentUnavailableView("Day Not Found", systemImage: "exclamationmark.triangle")
+        }
+    }
+
+    @ViewBuilder
+    private func exerciseRow(_ exercise: Exercise, index: Int, block: ExerciseBlock, isEditable: Bool) -> some View {
+        let row = HStack(spacing: 10) {
+            Text(block.kind == .superset ? "A\(index + 1)" : "\(index + 1)")
+                .font(.subheadline.bold()).foregroundStyle(block.kind == .superset ? LiftTheme.red : .secondary)
+                .frame(width: 28)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(exercise.name).font(.headline)
+                Text("\(block.rounds) × \(exercise.prescription)").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if isEditable {
+                Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
+            }
+        }
+        .padding(12)
+        .background(LiftTheme.card)
+
+        if isEditable {
+            Button {
+                targetBlockID = block.id
+                editingExerciseID = exercise.id
+                exerciseDraft = exercise
+                showingExerciseEditor = true
+            } label: {
+                row
+            }
+            .buttonStyle(.plain)
+        } else {
+            row
         }
     }
 }
