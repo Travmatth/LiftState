@@ -5,8 +5,9 @@ struct DayEditorView: View {
     @Environment(AppStore.self) private var store
     let route: PlanDayRoute
     @State private var showingBlockTypes = false
-    @State private var showingNewExercise = false
+    @State private var showingExerciseEditor = false
     @State private var targetBlockID: UUID?
+    @State private var editingExerciseID: UUID?
     @State private var exerciseDraft = Exercise(name: "New Exercise", targetReps: 8, targetWeight: 0)
 
     private var planIndex: Int? { store.plans.firstIndex { $0.id == route.planID } }
@@ -53,8 +54,11 @@ struct DayEditorView: View {
                                         )
                                     }
                                 } content: {
-                                    NavigationLink {
-                                        ExerciseEditorView(exercise: $exercise)
+                                    Button {
+                                        targetBlockID = block.id
+                                        editingExerciseID = exercise.id
+                                        exerciseDraft = exercise
+                                        showingExerciseEditor = true
                                     } label: {
                                         HStack(spacing: 10) {
                                             Text(block.kind == .superset ? "A\(exerciseIndex + 1)" : "\(exerciseIndex + 1)")
@@ -76,13 +80,14 @@ struct DayEditorView: View {
                             }
                             Button {
                                 targetBlockID = block.id
+                                editingExerciseID = nil
                                 exerciseDraft = Exercise(
                                     name: block.kind == .timed ? "New Timed Exercise" : "New Exercise",
                                     targetReps: block.kind == .timed ? 0 : 8,
                                     targetWeight: 0,
                                     duration: block.kind == .timed ? 45 : nil
                                 )
-                                showingNewExercise = true
+                                showingExerciseEditor = true
                             } label: {
                                 Label("Add Exercise", systemImage: "plus").font(.caption.bold())
                                     .frame(maxWidth: .infinity).padding(.vertical, 9)
@@ -173,23 +178,33 @@ struct DayEditorView: View {
                     Button(kind.title) { store.addBlock(kind, to: route.dayID, in: route.planID) }
                 }
             }
-            .sheet(isPresented: $showingNewExercise) {
+            .sheet(isPresented: $showingExerciseEditor) {
                 NavigationStack {
                     ExerciseEditorView(exercise: $exerciseDraft)
-                        .navigationTitle("Add Exercise")
+                        .navigationTitle(editingExerciseID == nil ? "Add Exercise" : "Edit Exercise")
                         .safeAreaInset(edge: .bottom) {
                             VStack(spacing: 10) {
                                 Button {
                                     guard let targetBlockID else { return }
-                                    store.addExercise(
-                                        exerciseDraft,
-                                        to: targetBlockID,
-                                        in: route.dayID,
-                                        planID: route.planID
-                                    )
-                                    showingNewExercise = false
+                                    if let editingExerciseID {
+                                        store.updateExercise(
+                                            editingExerciseID,
+                                            with: exerciseDraft,
+                                            in: targetBlockID,
+                                            dayID: route.dayID,
+                                            planID: route.planID
+                                        )
+                                    } else {
+                                        store.addExercise(
+                                            exerciseDraft,
+                                            to: targetBlockID,
+                                            in: route.dayID,
+                                            planID: route.planID
+                                        )
+                                    }
+                                    showingExerciseEditor = false
                                 } label: {
-                                    Label("Save Exercise", systemImage: "checkmark")
+                                    Label(editingExerciseID == nil ? "Save Exercise" : "Save Changes", systemImage: "checkmark")
                                         .font(.headline)
                                         .frame(maxWidth: .infinity)
                                         .padding(12)
@@ -198,7 +213,7 @@ struct DayEditorView: View {
                                 .disabled(exerciseDraft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
                                 Button("Quit Without Saving", role: .destructive) {
-                                    showingNewExercise = false
+                                    showingExerciseEditor = false
                                 }
                             }
                             .padding(16)
@@ -206,7 +221,7 @@ struct DayEditorView: View {
                         }
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
-                                Button("Cancel") { showingNewExercise = false }
+                                Button("Cancel") { showingExerciseEditor = false }
                             }
                         }
                 }

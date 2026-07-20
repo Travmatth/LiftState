@@ -137,6 +137,18 @@ final class AppStore {
         plans[planIndex].days[dayIndex].blocks[blockIndex].exercises.append(exercise)
     }
 
+    func updateExercise(_ exerciseID: UUID, with exercise: Exercise, in blockID: UUID, dayID: UUID, planID: UUID) {
+        guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
+              let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }),
+              let blockIndex = plans[planIndex].days[dayIndex].blocks.firstIndex(where: { $0.id == blockID }),
+              let exerciseIndex = plans[planIndex].days[dayIndex].blocks[blockIndex].exercises.firstIndex(where: { $0.id == exerciseID }) else {
+            return
+        }
+        var updatedExercise = exercise
+        updatedExercise.id = exerciseID
+        plans[planIndex].days[dayIndex].blocks[blockIndex].exercises[exerciseIndex] = updatedExercise
+    }
+
     func addBlock(_ kind: BlockKind, to dayID: UUID, in planID: UUID) {
         guard let planIndex = plans.firstIndex(where: { $0.id == planID }),
               let dayIndex = plans[planIndex].days.firstIndex(where: { $0.id == dayID }) else { return }
