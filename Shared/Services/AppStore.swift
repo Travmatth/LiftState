@@ -45,6 +45,16 @@ final class AppStore {
         try? FileManager.default.removeItem(at: sessionURL)
     }
 
+    func discardSession() {
+        guard let session = activeSession else { return }
+#if os(iOS)
+        Task { await LiveActivityManager.shared.end(for: session) }
+        PhoneConnectivity.shared.onCommand = nil
+#endif
+        activeSession = nil
+        try? FileManager.default.removeItem(at: sessionURL)
+    }
+
     func addDay(to planID: UUID) {
         guard let index = plans.firstIndex(where: { $0.id == planID }) else { return }
         plans[index].days.append(WorkoutDay(name: "New Day", blocks: []))

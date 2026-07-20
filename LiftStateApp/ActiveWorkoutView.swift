@@ -4,6 +4,7 @@ struct ActiveWorkoutView: View {
     @Environment(AppStore.self) private var store
     @Bindable var session: WorkoutSession
     @State private var showingFinish = false
+    @State private var showingDiscard = false
     @State private var page = 0
     @AppStorage("addTimeSeconds") private var addTimeSeconds = 30
 
@@ -40,7 +41,14 @@ struct ActiveWorkoutView: View {
             }
             .confirmationDialog("End this workout?", isPresented: $showingFinish) {
                 Button("Finish and Save") { session.finishEarly(); store.completeSession() }
+                Button("Quit Without Saving", role: .destructive) { showingDiscard = true }
                 Button("Keep Working", role: .cancel) {}
+            }
+            .confirmationDialog("Discard this workout?", isPresented: $showingDiscard, titleVisibility: .visible) {
+                Button("Discard Workout", role: .destructive) { store.discardSession() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Completed sets and workout progress will not be saved.")
             }
         }
     }
@@ -114,6 +122,8 @@ struct ActiveWorkoutView: View {
             Spacer()
             Button("Save Workout") { store.completeSession() }
                 .buttonStyle(.borderedProminent).controlSize(.large)
+            Button("Exit Without Saving", role: .destructive) { showingDiscard = true }
+                .controlSize(.large)
         }
     }
 
