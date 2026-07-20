@@ -12,7 +12,7 @@ struct WorkoutLiveActivity: Widget {
         ActivityConfiguration(for: WorkoutActivityAttributes.self) { context in
             LockScreenWorkoutView(context: context)
                 .activityBackgroundTint(Color.black.opacity(0.88))
-                .activitySystemActionForegroundColor(.green)
+                .activitySystemActionForegroundColor(.red)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { phaseLabel(context.state) }
@@ -30,7 +30,7 @@ struct WorkoutLiveActivity: Widget {
             } minimal: {
                 Image(systemName: "dumbbell.fill")
             }
-            .keylineTint(.green)
+            .keylineTint(context.state.phase == .resting ? .green : .red)
         }
     }
 }
@@ -65,6 +65,6 @@ private struct LockScreenWorkoutView: View {
     if let end = state.timerEndDate {
         Text(timerInterval: Date.now...end, countsDown: true).monospacedDigit().foregroundStyle(.orange)
     } else {
-        Image(systemName: "dumbbell.fill").foregroundStyle(.green)
+        Image(systemName: "dumbbell.fill").foregroundStyle(.red)
     }
 }

@@ -30,13 +30,13 @@ private struct WorkoutPage: View {
             Button { model.command(snapshot.phase == .resting ? "skip" : "complete") } label: {
                 VStack(spacing: 5) {
                     if snapshot.phase == .resting {
-                        Text("REST").font(.headline).foregroundStyle(.orange)
+                        Text("REST").font(.headline).foregroundStyle(.green)
                         if let end = snapshot.timerEndDate {
                             Text(timer(end)).font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
                         }
                     } else {
-                        Text(model.currentExercise?.name.uppercased() ?? "WORKOUT")
-                            .font(.headline).lineLimit(2).minimumScaleFactor(0.7)
+                        Text(model.currentExercise?.name ?? "Workout")
+                            .font(.headline).foregroundStyle(.red).lineLimit(2).minimumScaleFactor(0.7)
                         Text("\(snapshot.currentRound) / \(currentBlock?.rounds ?? 0)")
                             .font(.title3).foregroundStyle(.secondary)
                         Text(model.currentExercise?.prescription ?? "")
@@ -65,8 +65,8 @@ private struct TimerControlsPage: View {
     var body: some View {
         VStack {
             Text("Timer").font(.headline)
-            Button("+30 sec") { model.command("add30") }
-            Button("Skip") { model.command("skip") }.tint(.orange)
+            Button("+30 sec") { model.command("add30") }.tint(.green)
+            Button("Skip") { model.command("skip") }.tint(.red)
         }
     }
 }
@@ -85,4 +85,3 @@ private struct OverviewPage: View {
         }
     }
 }
-

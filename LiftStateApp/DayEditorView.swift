@@ -15,45 +15,80 @@ struct DayEditorView: View {
         if let planIndex, let dayIndex {
             @Bindable var store = store
             let plan = store.plans[planIndex]
-            List {
-                Section {
-                    TextField("Day name", text: $store.plans[planIndex].days[dayIndex].name)
-                        .font(.title3.bold())
-                }
-                ForEach($store.plans[planIndex].days[dayIndex].blocks) { $block in
-                    Section {
-                        ForEach($block.exercises) { $exercise in
-                            NavigationLink {
-                                ExerciseEditorView(exercise: $exercise)
+            ScrollView {
+                VStack(spacing: 14) {
+                    ForEach(Array($store.plans[planIndex].days[dayIndex].blocks.enumerated()), id: \.element.id) { blockIndex, $block in
+                        VStack(spacing: 0) {
+                            HStack {
+                                Text(String(UnicodeScalar(65 + blockIndex)!))
+                                    .font(.caption.bold()).foregroundStyle(LiftTheme.red)
+                                Text(block.displayName).font(.caption.bold()).foregroundStyle(.secondary)
+                                Text("· \(block.rounds) Rounds").font(.caption).foregroundStyle(.secondary)
+                                if block.kind != .timed { Text("· Rest \(Int(block.restSeconds))s").font(.caption).foregroundStyle(.secondary) }
+                                Spacer()
+                            }.padding(12)
+                            Divider().overlay(.white.opacity(0.08))
+                            ForEach(Array($block.exercises.enumerated()), id: \.element.id) { exerciseIndex, $exercise in
+                                NavigationLink {
+                                    ExerciseEditorView(exercise: $exercise)
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        Text(block.kind == .superset ? "A\(exerciseIndex + 1)" : "\(exerciseIndex + 1)")
+                                            .font(.subheadline.bold()).foregroundStyle(block.kind == .superset ? LiftTheme.red : .secondary)
+                                            .frame(width: 28)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(exercise.name).font(.headline)
+                                            Text("\(block.rounds) × \(exercise.prescription)").font(.caption).foregroundStyle(.secondary)
+                                        }
+                                        Spacer()
+                                        Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
+                                    }.padding(12)
+                                }.buttonStyle(.plain)
+                                if exerciseIndex < block.exercises.count - 1 { Divider().padding(.leading, 50) }
+                            }
+                            Button {
+                                block.exercises.append(Exercise(
+                                    name: block.kind == .timed ? "New Timed Exercise" : "New Exercise",
+                                    targetReps: block.kind == .timed ? 0 : 8,
+                                    targetWeight: 0,
+                                    duration: block.kind == .timed ? 45 : nil
+                                ))
                             } label: {
-                                VStack(alignment: .leading) {
-                                    Text(exercise.name).font(.headline)
-                                    Text(exercise.prescription).foregroundStyle(.secondary)
+                                Label("Add Exercise", systemImage: "plus").font(.caption.bold())
+                                    .frame(maxWidth: .infinity).padding(.vertical, 9)
+                            }
+                            Divider().overlay(.white.opacity(0.08))
+                            HStack {
+                                Stepper("Rounds", value: $block.rounds, in: 1...20).labelsHidden()
+                                Spacer()
+                                if block.kind != .timed {
+                                    Menu("Rest \(Int(block.restSeconds))s") {
+                                        ForEach([0, 30, 45, 60, 90, 120, 180], id: \.self) { value in
+                                            Button("\(value) sec") { block.restSeconds = Double(value) }
+                                        }
+                                    }.font(.caption)
                                 }
                             }
+                            .padding(.horizontal, 12).padding(.bottom, 8)
                         }
-                        .onDelete { block.exercises.remove(atOffsets: $0) }
-                        .onMove { block.exercises.move(fromOffsets: $0, toOffset: $1) }
-
-                        Stepper("\(block.rounds) rounds", value: $block.rounds, in: 1...20)
-                        if block.kind != .timed {
-                            Stepper("Rest: \(Int(block.restSeconds)) sec", value: $block.restSeconds, in: 0...600, step: 15)
-                        }
-                    } header: {
-                        Label(block.displayName, systemImage: block.kind == .superset ? "arrow.triangle.2.circlepath" : "figure.strengthtraining.traditional")
+                        .background(LiftTheme.card, in: RoundedRectangle(cornerRadius: 14))
                     }
+                    Button { showingBlockTypes = true } label: {
+                        Label("Add Block", systemImage: "plus")
+                            .frame(maxWidth: .infinity).padding(12).background(LiftTheme.raised, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    Button {
+                        store.start(plan: plan, day: store.plans[planIndex].days[dayIndex])
+                    } label: {
+                        Label("Start Workout", systemImage: "play.fill").font(.headline)
+                            .frame(maxWidth: .infinity).padding(14)
+                    }
+                    .buttonStyle(.borderedProminent)
                 }
-                .onMove { store.plans[planIndex].days[dayIndex].blocks.move(fromOffsets: $0, toOffset: $1) }
-                .onDelete { store.plans[planIndex].days[dayIndex].blocks.remove(atOffsets: $0) }
-
-                Button("Add Block", systemImage: "plus.rectangle.on.rectangle") { showingBlockTypes = true }
-                Button("Start Workout", systemImage: "play.fill") {
-                    store.start(plan: plan, day: store.plans[planIndex].days[dayIndex])
-                }
-                .buttonStyle(.borderedProminent)
-            }
+                .padding(16)
+            }.background(LiftTheme.background)
             .navigationTitle(store.plans[planIndex].days[dayIndex].name)
-            .toolbar { EditButton() }
+            .navigationBarTitleDisplayMode(.inline)
             .confirmationDialog("Block Type", isPresented: $showingBlockTypes) {
                 ForEach(BlockKind.allCases) { kind in
                     Button(kind.title) { store.addBlock(kind, to: route.dayID, in: route.planID) }
@@ -85,7 +120,7 @@ struct ExerciseEditorView: View {
             }
             TextField("Notes", text: $exercise.notes, axis: .vertical)
         }
+        .scrollContentBackground(.hidden).background(LiftTheme.background)
         .navigationTitle(exercise.name)
     }
 }
-
