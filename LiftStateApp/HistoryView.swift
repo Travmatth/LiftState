@@ -1,7 +1,10 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct HistoryView: View {
     @Environment(AppStore.self) private var store
+    @State private var showingExporter = false
+    @State private var exportDocument: WorkoutHistoryCSVDocument?
 
     var body: some View {
         ScrollView {
@@ -35,6 +38,79 @@ struct HistoryView: View {
             }
         }
         .navigationTitle("Workout History")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Export CSV", systemImage: "square.and.arrow.up") {
+                    exportDocument = WorkoutHistoryCSVDocument(workouts: store.history)
+                    showingExporter = true
+                }
+                .disabled(store.history.isEmpty)
+            }
+        }
+        .fileExporter(
+            isPresented: $showingExporter,
+            document: exportDocument,
+            contentType: .commaSeparatedText,
+            defaultFilename: "LiftState-History-\(Date.now.formatted(.iso8601.year().month().day()))"
+        ) { _ in
+            exportDocument = nil
+        }
+    }
+}
+
+struct WorkoutHistoryCSVDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.commaSeparatedText] }
+    let csv: String
+
+    init(workouts: [WorkoutRecord]) {
+        let header = [
+            "workout_id", "plan", "day", "workout_started_at", "workout_completed_at",
+            "exercise_id", "exercise", "block", "round", "target_reps", "actual_reps",
+            "weight_lb", "set_completed_at", "next_time", "set_note"
+        ]
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+
+        var rows = [header.map(Self.escape).joined(separator: ",")]
+        for workout in workouts.sorted(by: { $0.completedAt < $1.completedAt }) {
+            for set in workout.sets.sorted(by: { $0.completedAt < $1.completedAt }) {
+                let values = [
+                    workout.id.uuidString,
+                    workout.planName,
+                    workout.dayName,
+                    formatter.string(from: workout.startedAt),
+                    formatter.string(from: workout.completedAt),
+                    set.exerciseID.uuidString,
+                    set.exerciseName,
+                    String(set.blockIndex + 1),
+                    String(set.round),
+                    String(set.targetReps),
+                    String(set.actualReps),
+                    set.weight.formatted(.number.locale(Locale(identifier: "en_US_POSIX")).grouping(.never).precision(.fractionLength(0...3))),
+                    formatter.string(from: set.completedAt),
+                    set.progression?.rawValue ?? "",
+                    set.note ?? ""
+                ]
+                rows.append(values.map(Self.escape).joined(separator: ","))
+            }
+        }
+        csv = rows.joined(separator: "\r\n") + "\r\n"
+    }
+
+    init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents,
+              let csv = String(data: data, encoding: .utf8) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        self.csv = csv
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: Data(csv.utf8))
+    }
+
+    private static func escape(_ value: String) -> String {
+        "\"\(value.replacingOccurrences(of: "\"", with: "\"\""))\""
     }
 }
 

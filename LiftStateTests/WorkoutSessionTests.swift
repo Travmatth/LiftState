@@ -84,4 +84,16 @@ final class WorkoutSessionTests: XCTestCase {
 
         XCTAssertEqual(session.snapshot.completedSets.first?.progression, .increase)
     }
+
+    func testHistoryCSVIncludesDatesProgressionAndEscapesText() {
+        let session = WorkoutSession(planName: "Plan, A", day: WorkoutPlan.sample.days[1])
+        session.setCurrentProgression(.increase)
+        session.completeCurrent()
+        let document = WorkoutHistoryCSVDocument(workouts: [session.record()])
+
+        XCTAssertTrue(document.csv.contains("\"Plan, A\""))
+        XCTAssertTrue(document.csv.contains("\"increase\""))
+        XCTAssertTrue(document.csv.contains("\"workout_completed_at\""))
+        XCTAssertTrue(document.csv.contains("\"set_completed_at\""))
+    }
 }

@@ -49,6 +49,7 @@ Most lifting apps focus on recording what happened after the fact. LiftState is 
 - Complete sets, skip rest, or add time directly from the Lock Screen Live Activity.
 - Resume an interrupted workout after relaunching the app.
 - Review dated workout history, completed sets, volume, and previous performance.
+- Export complete set-by-set history as CSV for spreadsheets and custom analysis.
 
 ## Getting started
 
