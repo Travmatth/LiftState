@@ -1,147 +1,746 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {};
+	classes = {
+	};
 	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A001 /* LiftStateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001; };
-		A002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002; };
-		A003 /* PlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003; };
-		A004 /* DayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004; };
-		A005 /* ActiveWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005; };
-		A006 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006; };
-		A007 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010; };
-		A008 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011; };
-		A009 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012; };
-		A010 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013; };
-		A011 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014; };
-		A012 /* PhoneConnectivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015; };
-		A013 /* LiftStateWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = P002; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		A014 /* LiftStateWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = P003; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		W001 /* LiftStateWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020; };
-		W002 /* WatchWorkoutModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F021; };
-		W003 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022; };
-		W004 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010; };
-		W005 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011; };
-		X001 /* LiftStateWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F030; };
-		X002 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010; };
-		X003 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013; };
-		T001 /* WorkoutSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F040; };
-		T002 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F050; };
+		A001 /* LiftStateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* LiftStateApp.swift */; };
+		A002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002 /* RootView.swift */; };
+		A003 /* PlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003 /* PlansView.swift */; };
+		A004 /* DayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004 /* DayEditorView.swift */; };
+		A005 /* ActiveWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005 /* ActiveWorkoutView.swift */; };
+		A006 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006 /* HistoryView.swift */; };
+		A007 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* WorkoutModels.swift */; };
+		A008 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011 /* WorkoutSession.swift */; };
+		A009 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012 /* AppStore.swift */; };
+		A010 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* WorkoutActivityAttributes.swift */; };
+		A011 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014 /* LiveActivityManager.swift */; };
+		A012 /* PhoneConnectivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015 /* PhoneConnectivity.swift */; };
+		A013 /* LiftStateWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = P002 /* LiftStateWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A014 /* LiftStateWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = P003 /* LiftStateWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		T001 /* WorkoutSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F040 /* WorkoutSessionTests.swift */; };
+		T002 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F050 /* XCTest.framework */; };
+		W001 /* LiftStateWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020 /* LiftStateWatchApp.swift */; };
+		W002 /* WatchWorkoutModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F021 /* WatchWorkoutModel.swift */; };
+		W003 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022 /* WatchRootView.swift */; };
+		W004 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* WorkoutModels.swift */; };
+		W005 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011 /* WorkoutSession.swift */; };
+		X001 /* LiftStateWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F030 /* LiftStateWidgets.swift */; };
+		X002 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* WorkoutModels.swift */; };
+		X003 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* WorkoutActivityAttributes.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		CP01 = {isa = PBXContainerItemProxy; containerPortal = PROJ; proxyType = 1; remoteGlobalIDString = TARGET_WATCH; remoteInfo = LiftStateWatch; };
-		CP02 = {isa = PBXContainerItemProxy; containerPortal = PROJ; proxyType = 1; remoteGlobalIDString = TARGET_WIDGET; remoteInfo = LiftStateWidgets; };
-		CP03 = {isa = PBXContainerItemProxy; containerPortal = PROJ; proxyType = 1; remoteGlobalIDString = TARGET_APP; remoteInfo = LiftState; };
+		CP01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJ /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET_WATCH;
+			remoteInfo = LiftStateWatch;
+		};
+		CP02 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJ /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET_WIDGET;
+			remoteInfo = LiftStateWidgets;
+		};
+		CP03 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJ /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET_APP;
+			remoteInfo = LiftState;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		COPY_WATCH = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/Watch"; dstSubfolderSpec = 16; files = (A013, ); name = "Embed Watch Content"; runOnlyForDeploymentPostprocessing = 0; };
-		COPY_WIDGET = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (A014, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		COPY_WATCH /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A013 /* LiftStateWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		COPY_WIDGET /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A014 /* LiftStateWidgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		F001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateApp.swift; sourceTree = "<group>"; };
-		F002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
-		F003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansView.swift; sourceTree = "<group>"; };
-		F004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayEditorView.swift; sourceTree = "<group>"; };
-		F005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveWorkoutView.swift; sourceTree = "<group>"; };
-		F006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
-		F007 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftState.entitlements; sourceTree = "<group>"; };
-		F010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutModels.swift; sourceTree = "<group>"; };
-		F011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
-		F012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
-		F013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
-		F014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
-		F015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneConnectivity.swift; sourceTree = "<group>"; };
-		F020 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWatchApp.swift; sourceTree = "<group>"; };
-		F021 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWorkoutModel.swift; sourceTree = "<group>"; };
-		F022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
-		F030 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWidgets.swift; sourceTree = "<group>"; };
-		F031 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		F040 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionTests.swift; sourceTree = "<group>"; };
-		F050 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
-		P001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiftState.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		P002 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiftStateWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		P003 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LiftStateWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		P004 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiftStateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F001 /* LiftStateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateApp.swift; sourceTree = "<group>"; };
+		F002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F003 /* PlansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansView.swift; sourceTree = "<group>"; };
+		F004 /* DayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayEditorView.swift; sourceTree = "<group>"; };
+		F005 /* ActiveWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveWorkoutView.swift; sourceTree = "<group>"; };
+		F006 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		F007 /* LiftState.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftState.entitlements; sourceTree = "<group>"; };
+		F010 /* WorkoutModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutModels.swift; sourceTree = "<group>"; };
+		F011 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		F012 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		F013 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
+		F014 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		F015 /* PhoneConnectivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneConnectivity.swift; sourceTree = "<group>"; };
+		F020 /* LiftStateWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWatchApp.swift; sourceTree = "<group>"; };
+		F021 /* WatchWorkoutModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWorkoutModel.swift; sourceTree = "<group>"; };
+		F022 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
+		F030 /* LiftStateWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftStateWidgets.swift; sourceTree = "<group>"; };
+		F031 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F040 /* WorkoutSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionTests.swift; sourceTree = "<group>"; };
+		F050 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+		P001 /* LiftState.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiftState.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		P002 /* LiftStateWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiftStateWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		P003 /* LiftStateWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LiftStateWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		P004 /* LiftStateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiftStateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		FRAME_APP = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		FRAME_WATCH = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		FRAME_WIDGET = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		FRAME_TEST = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (T002, ); runOnlyForDeploymentPostprocessing = 0; };
+		FRAME_APP /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FRAME_TEST /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				T002 /* XCTest.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FRAME_WATCH /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FRAME_WIDGET /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		MAIN = {isa = PBXGroup; children = (G_APP, G_WATCH, G_WIDGET, G_SHARED, G_TEST, G_PRODUCTS, G_FRAMEWORKS); sourceTree = "<group>"; };
-		G_APP = {isa = PBXGroup; path = LiftStateApp; sourceTree = "<group>"; children = (F001, F002, F003, F004, F005, F006, F007); };
-		G_WATCH = {isa = PBXGroup; path = LiftStateWatch; sourceTree = "<group>"; children = (F020, F021, F022); };
-		G_WIDGET = {isa = PBXGroup; path = LiftStateWidgets; sourceTree = "<group>"; children = (F030, F031); };
-		G_SHARED = {isa = PBXGroup; path = Shared; sourceTree = "<group>"; children = (G_MODELS, G_ENGINE, G_SERVICES); };
-		G_MODELS = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (F010, F013); };
-		G_ENGINE = {isa = PBXGroup; path = Engine; sourceTree = "<group>"; children = (F011); };
-		G_SERVICES = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (F012, F014, F015); };
-		G_TEST = {isa = PBXGroup; path = LiftStateTests; sourceTree = "<group>"; children = (F040); };
-		G_PRODUCTS = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (P001, P002, P003, P004); };
-		G_FRAMEWORKS = {isa = PBXGroup; name = Frameworks; sourceTree = "<group>"; children = (F050); };
+		G_APP /* LiftStateApp */ = {
+			isa = PBXGroup;
+			children = (
+				F001 /* LiftStateApp.swift */,
+				F002 /* RootView.swift */,
+				F003 /* PlansView.swift */,
+				F004 /* DayEditorView.swift */,
+				F005 /* ActiveWorkoutView.swift */,
+				F006 /* HistoryView.swift */,
+				F007 /* LiftState.entitlements */,
+			);
+			path = LiftStateApp;
+			sourceTree = "<group>";
+		};
+		G_ENGINE /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				F011 /* WorkoutSession.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		G_FRAMEWORKS /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F050 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		G_MODELS /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F010 /* WorkoutModels.swift */,
+				F013 /* WorkoutActivityAttributes.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G_PRODUCTS /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				P001 /* LiftState.app */,
+				P002 /* LiftStateWatch.app */,
+				P003 /* LiftStateWidgets.appex */,
+				P004 /* LiftStateTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G_SERVICES /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F012 /* AppStore.swift */,
+				F014 /* LiveActivityManager.swift */,
+				F015 /* PhoneConnectivity.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G_SHARED /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				G_MODELS /* Models */,
+				G_ENGINE /* Engine */,
+				G_SERVICES /* Services */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		G_TEST /* LiftStateTests */ = {
+			isa = PBXGroup;
+			children = (
+				F040 /* WorkoutSessionTests.swift */,
+			);
+			path = LiftStateTests;
+			sourceTree = "<group>";
+		};
+		G_WATCH /* LiftStateWatch */ = {
+			isa = PBXGroup;
+			children = (
+				F020 /* LiftStateWatchApp.swift */,
+				F021 /* WatchWorkoutModel.swift */,
+				F022 /* WatchRootView.swift */,
+			);
+			path = LiftStateWatch;
+			sourceTree = "<group>";
+		};
+		G_WIDGET /* LiftStateWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				F030 /* LiftStateWidgets.swift */,
+				F031 /* Info.plist */,
+			);
+			path = LiftStateWidgets;
+			sourceTree = "<group>";
+		};
+		MAIN = {
+			isa = PBXGroup;
+			children = (
+				G_APP /* LiftStateApp */,
+				G_WATCH /* LiftStateWatch */,
+				G_WIDGET /* LiftStateWidgets */,
+				G_SHARED /* Shared */,
+				G_TEST /* LiftStateTests */,
+				G_PRODUCTS /* Products */,
+				G_FRAMEWORKS /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		TARGET_APP = {isa = PBXNativeTarget; buildConfigurationList = CL_APP; buildPhases = (SOURCES_APP, FRAME_APP, RES_APP, COPY_WATCH, COPY_WIDGET); buildRules = (); dependencies = (DEP_WATCH, DEP_WIDGET); name = LiftState; productName = LiftState; productReference = P001; productType = "com.apple.product-type.application"; };
-		TARGET_WATCH = {isa = PBXNativeTarget; buildConfigurationList = CL_WATCH; buildPhases = (SOURCES_WATCH, FRAME_WATCH, RES_WATCH); buildRules = (); dependencies = (); name = LiftStateWatch; productName = LiftStateWatch; productReference = P002; productType = "com.apple.product-type.application"; };
-		TARGET_WIDGET = {isa = PBXNativeTarget; buildConfigurationList = CL_WIDGET; buildPhases = (SOURCES_WIDGET, FRAME_WIDGET, RES_WIDGET); buildRules = (); dependencies = (); name = LiftStateWidgets; productName = LiftStateWidgets; productReference = P003; productType = "com.apple.product-type.app-extension"; };
-		TARGET_TEST = {isa = PBXNativeTarget; buildConfigurationList = CL_TEST; buildPhases = (SOURCES_TEST, FRAME_TEST, RES_TEST); buildRules = (); dependencies = (DEP_TEST); name = LiftStateTests; productName = LiftStateTests; productReference = P004; productType = "com.apple.product-type.bundle.unit-test"; };
+		TARGET_APP /* LiftState */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL_APP /* Build configuration list for PBXNativeTarget "LiftState" */;
+			buildPhases = (
+				SOURCES_APP /* Sources */,
+				FRAME_APP /* Frameworks */,
+				RES_APP /* Resources */,
+				COPY_WATCH /* Embed Watch Content */,
+				COPY_WIDGET /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEP_WATCH /* PBXTargetDependency */,
+				DEP_WIDGET /* PBXTargetDependency */,
+			);
+			name = LiftState;
+			productName = LiftState;
+			productReference = P001 /* LiftState.app */;
+			productType = "com.apple.product-type.application";
+		};
+		TARGET_TEST /* LiftStateTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL_TEST /* Build configuration list for PBXNativeTarget "LiftStateTests" */;
+			buildPhases = (
+				SOURCES_TEST /* Sources */,
+				FRAME_TEST /* Frameworks */,
+				RES_TEST /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEP_TEST /* PBXTargetDependency */,
+			);
+			name = LiftStateTests;
+			productName = LiftStateTests;
+			productReference = P004 /* LiftStateTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		TARGET_WATCH /* LiftStateWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL_WATCH /* Build configuration list for PBXNativeTarget "LiftStateWatch" */;
+			buildPhases = (
+				SOURCES_WATCH /* Sources */,
+				FRAME_WATCH /* Frameworks */,
+				RES_WATCH /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LiftStateWatch;
+			productName = LiftStateWatch;
+			productReference = P002 /* LiftStateWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		TARGET_WIDGET /* LiftStateWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL_WIDGET /* Build configuration list for PBXNativeTarget "LiftStateWidgets" */;
+			buildPhases = (
+				SOURCES_WIDGET /* Sources */,
+				FRAME_WIDGET /* Frameworks */,
+				RES_WIDGET /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LiftStateWidgets;
+			productName = LiftStateWidgets;
+			productReference = P003 /* LiftStateWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		PROJ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 2660; LastUpgradeCheck = 2660; TargetAttributes = {TARGET_APP = {CreatedOnToolsVersion = 26.0; }; TARGET_WATCH = {CreatedOnToolsVersion = 26.0; }; TARGET_WIDGET = {CreatedOnToolsVersion = 26.0; }; TARGET_TEST = {CreatedOnToolsVersion = 26.0; TestTargetID = TARGET_APP; }; }; }; buildConfigurationList = CL_PROJ; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = MAIN; productRefGroup = G_PRODUCTS; projectDirPath = ""; projectRoot = ""; targets = (TARGET_APP, TARGET_WATCH, TARGET_WIDGET, TARGET_TEST); };
+		PROJ /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					TARGET_APP = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					TARGET_TEST = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = TARGET_APP;
+					};
+					TARGET_WATCH = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					TARGET_WIDGET = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = CL_PROJ /* Build configuration list for PBXProject "LiftState" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = MAIN;
+			productRefGroup = G_PRODUCTS /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				TARGET_APP /* LiftState */,
+				TARGET_WATCH /* LiftStateWatch */,
+				TARGET_WIDGET /* LiftStateWidgets */,
+				TARGET_TEST /* LiftStateTests */,
+			);
+		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		RES_APP = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		RES_WATCH = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		RES_WIDGET = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		RES_TEST = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		RES_APP /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RES_TEST /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RES_WATCH /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RES_WIDGET /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		SOURCES_APP = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012); runOnlyForDeploymentPostprocessing = 0; };
-		SOURCES_WATCH = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (W001,W002,W003,W004,W005); runOnlyForDeploymentPostprocessing = 0; };
-		SOURCES_WIDGET = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (X001,X002,X003); runOnlyForDeploymentPostprocessing = 0; };
-		SOURCES_TEST = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (T001); runOnlyForDeploymentPostprocessing = 0; };
+		SOURCES_APP /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A001 /* LiftStateApp.swift in Sources */,
+				A002 /* RootView.swift in Sources */,
+				A003 /* PlansView.swift in Sources */,
+				A004 /* DayEditorView.swift in Sources */,
+				A005 /* ActiveWorkoutView.swift in Sources */,
+				A006 /* HistoryView.swift in Sources */,
+				A007 /* WorkoutModels.swift in Sources */,
+				A008 /* WorkoutSession.swift in Sources */,
+				A009 /* AppStore.swift in Sources */,
+				A010 /* WorkoutActivityAttributes.swift in Sources */,
+				A011 /* LiveActivityManager.swift in Sources */,
+				A012 /* PhoneConnectivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SOURCES_TEST /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				T001 /* WorkoutSessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SOURCES_WATCH /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				W001 /* LiftStateWatchApp.swift in Sources */,
+				W002 /* WatchWorkoutModel.swift in Sources */,
+				W003 /* WatchRootView.swift in Sources */,
+				W004 /* WorkoutModels.swift in Sources */,
+				W005 /* WorkoutSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SOURCES_WIDGET /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				X001 /* LiftStateWidgets.swift in Sources */,
+				X002 /* WorkoutModels.swift in Sources */,
+				X003 /* WorkoutActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		DEP_WATCH = {isa = PBXTargetDependency; target = TARGET_WATCH; targetProxy = CP01; };
-		DEP_WIDGET = {isa = PBXTargetDependency; target = TARGET_WIDGET; targetProxy = CP02; };
-		DEP_TEST = {isa = PBXTargetDependency; target = TARGET_APP; targetProxy = CP03; };
+		DEP_TEST /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TARGET_APP /* LiftState */;
+			targetProxy = CP03 /* PBXContainerItemProxy */;
+		};
+		DEP_WATCH /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TARGET_WATCH /* LiftStateWatch */;
+			targetProxy = CP01 /* PBXContainerItemProxy */;
+		};
+		DEP_WIDGET /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TARGET_WIDGET /* LiftStateWidgets */;
+			targetProxy = CP02 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		PROJ_DEBUG = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_BOOL_CONVERSION = YES; CLANG_WARN_CONSTANT_CONVERSION = YES; CLANG_WARN_UNREACHABLE_CODE = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_C_LANGUAGE_STANDARD = gnu17; GCC_OPTIMIZATION_LEVEL = 0; GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)"); IPHONEOS_DEPLOYMENT_TARGET = 17.0; MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
-		PROJ_RELEASE = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_BOOL_CONVERSION = YES; CLANG_WARN_CONSTANT_CONVERSION = YES; CLANG_WARN_UNREACHABLE_CODE = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MTL_ENABLE_DEBUG_INFO = NO; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
-		APP_DEBUG = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; CODE_SIGN_ENTITLEMENTS = LiftStateApp/LiftState.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = LiftState; INFOPLIST_KEY_NSHealthShareUsageDescription = "LiftState reads workout data to provide useful training context."; INFOPLIST_KEY_NSHealthUpdateUsageDescription = "LiftState saves completed workouts to Health."; INFOPLIST_KEY_NSSupportsLiveActivities = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
-		APP_RELEASE = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; CODE_SIGN_ENTITLEMENTS = LiftStateApp/LiftState.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = LiftState; INFOPLIST_KEY_NSHealthShareUsageDescription = "LiftState reads workout data to provide useful training context."; INFOPLIST_KEY_NSHealthUpdateUsageDescription = "LiftState saves completed workouts to Health."; INFOPLIST_KEY_NSSupportsLiveActivities = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
-		WATCH_DEBUG = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = LiftState; INFOPLIST_KEY_WKApplication = YES; INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.example.LiftState; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState.watchkitapp; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0; }; name = Debug; };
-		WATCH_RELEASE = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = LiftState; INFOPLIST_KEY_WKApplication = YES; INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.example.LiftState; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState.watchkitapp; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0; }; name = Release; };
-		WIDGET_DEBUG = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; INFOPLIST_FILE = LiftStateWidgets/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState.widgets; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
-		WIDGET_RELEASE = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; INFOPLIST_FILE = LiftStateWidgets/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState.widgets; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
-		TEST_DEBUG = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftState.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftState"; }; name = Debug; };
-		TEST_RELEASE = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiftState.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftState.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftState"; }; name = Release; };
+		APP_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = LiftStateApp/LiftState.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LiftState;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "LiftState reads workout data to provide useful training context.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "LiftState saves completed workouts to Health.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		APP_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = LiftStateApp/LiftState.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LiftState;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "LiftState reads workout data to provide useful training context.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "LiftState saves completed workouts to Health.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		PROJ_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		PROJ_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		TEST_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftState.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftState";
+			};
+			name = Debug;
+		};
+		TEST_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftState.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftState";
+			};
+			name = Release;
+		};
+		WATCH_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LiftState;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.travismatthews.LiftState;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		WATCH_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LiftState;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.travismatthews.LiftState;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		WIDGET_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				INFOPLIST_FILE = LiftStateWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		WIDGET_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4663C4BQ29;
+				INFOPLIST_FILE = LiftStateWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.travismatthews.LiftState.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CL_PROJ = {isa = XCConfigurationList; buildConfigurations = (PROJ_DEBUG, PROJ_RELEASE); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		CL_APP = {isa = XCConfigurationList; buildConfigurations = (APP_DEBUG, APP_RELEASE); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		CL_WATCH = {isa = XCConfigurationList; buildConfigurations = (WATCH_DEBUG, WATCH_RELEASE); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		CL_WIDGET = {isa = XCConfigurationList; buildConfigurations = (WIDGET_DEBUG, WIDGET_RELEASE); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		CL_TEST = {isa = XCConfigurationList; buildConfigurations = (TEST_DEBUG, TEST_RELEASE); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CL_APP /* Build configuration list for PBXNativeTarget "LiftState" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				APP_DEBUG /* Debug */,
+				APP_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL_PROJ /* Build configuration list for PBXProject "LiftState" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				PROJ_DEBUG /* Debug */,
+				PROJ_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL_TEST /* Build configuration list for PBXNativeTarget "LiftStateTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				TEST_DEBUG /* Debug */,
+				TEST_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL_WATCH /* Build configuration list for PBXNativeTarget "LiftStateWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				WATCH_DEBUG /* Debug */,
+				WATCH_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL_WIDGET /* Build configuration list for PBXNativeTarget "LiftStateWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				WIDGET_DEBUG /* Debug */,
+				WIDGET_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
-	rootObject = PROJ;
+	rootObject = PROJ /* Project object */;
 }
