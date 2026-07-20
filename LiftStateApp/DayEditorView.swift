@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct DayEditorView: View {
     @Environment(AppStore.self) private var store
@@ -202,16 +203,15 @@ struct ExerciseEditorView: View {
                     get: { exercise.duration ?? 45 }, set: { exercise.duration = $0 }
                 ), in: 5...600, step: 5)
                 LabeledContent("Optional weight") {
-                    TextField("0 lb", value: $exercise.targetWeight, format: .number)
-                        .keyboardType(.decimalPad)
-                        .multilineTextAlignment(.trailing)
+                    EndAlignedWeightField(value: $exercise.targetWeight, placeholder: "0 lb")
+                        .frame(width: 110, height: 30)
                 }
                 Toggle("Per side", isOn: $exercise.isPerSide)
             } else {
                 Stepper("Target reps: \(exercise.targetReps)", value: $exercise.targetReps, in: 1...100)
                 LabeledContent("Weight") {
-                    TextField("lb", value: $exercise.targetWeight, format: .number)
-                        .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                    EndAlignedWeightField(value: $exercise.targetWeight, placeholder: "lb")
+                        .frame(width: 110, height: 30)
                 }
             }
             TextField("Notes", text: $exercise.notes, axis: .vertical)
@@ -219,4 +219,64 @@ struct ExerciseEditorView: View {
         .scrollContentBackground(.hidden).background(LiftTheme.background)
         .navigationTitle(exercise.name)
     }
+}
+
+private struct EndAlignedWeightField: UIViewRepresentable {
+    @Binding var value: Double
+    let placeholder: String
+    private static let formatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = false
+        formatter.minimumFractionDigits = 0
+        formatter.maximumFractionDigits = 2
+        return formatter
+    }()
+
+    func makeCoordinator() -> Coordinator { Coordinator(value: $value) }
+
+    func makeUIView(context: Context) -> EndCursorTextField {
+        let field = EndCursorTextField()
+        field.delegate = context.coordinator
+        field.keyboardType = .decimalPad
+        field.textAlignment = .right
+        field.textColor = .label
+        field.font = .preferredFont(forTextStyle: .body)
+        field.placeholder = placeholder
+        field.adjustsFontForContentSizeCategory = true
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        return field
+    }
+
+    func updateUIView(_ field: EndCursorTextField, context: Context) {
+        context.coordinator.value = $value
+        guard !field.isFirstResponder else { return }
+        field.text = Self.formatter.string(from: NSNumber(value: value))
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var value: Binding<Double>
+
+        init(value: Binding<Double>) { self.value = value }
+
+        @objc func changed(_ field: UITextField) {
+            let text = field.text?.replacingOccurrences(of: Locale.current.decimalSeparator ?? ".", with: ".") ?? ""
+            if let number = Double(text) { value.wrappedValue = max(0, number) }
+        }
+
+        func textFieldDidBeginEditing(_ textField: UITextField) {
+            textField.selectedTextRange = textField.textRange(from: textField.endOfDocument, to: textField.endOfDocument)
+        }
+
+        func textFieldDidEndEditing(_ textField: UITextField) {
+            if textField.text?.isEmpty == true {
+                value.wrappedValue = 0
+                textField.text = "0"
+            }
+        }
+    }
+}
+
+private final class EndCursorTextField: UITextField {
+    override func closestPosition(to point: CGPoint) -> UITextPosition? { endOfDocument }
 }
