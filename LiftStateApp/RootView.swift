@@ -37,7 +37,9 @@ enum LiftTheme {
 struct LiftCard<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View {
-        content
+        VStack(alignment: .leading, spacing: 8) {
+            content
+        }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(LiftTheme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
