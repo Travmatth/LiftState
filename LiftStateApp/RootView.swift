@@ -59,6 +59,7 @@ struct LiftCard<Content: View>: View {
 
 struct ExerciseLibraryView: View {
     @Environment(AppStore.self) private var store
+    @State private var pendingDeletionName: String?
     private var exercises: [Exercise] {
         var seen = Set<String>()
         return store.plans.flatMap(\.days).flatMap(\.blocks).flatMap(\.exercises)
@@ -73,13 +74,31 @@ struct ExerciseLibraryView: View {
                 Label(exercise.name, systemImage: "dumbbell.fill")
             }
             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                Button(role: .destructive) { store.deleteExercise(named: exercise.name) } label: {
+                Button(role: .destructive) { pendingDeletionName = exercise.name } label: {
                     Label("Delete", systemImage: "trash")
                 }
             }
         }
         .scrollContentBackground(.hidden).background(LiftTheme.background)
         .navigationTitle("Exercises")
+        .confirmationDialog(
+            "Delete \(pendingDeletionName ?? "Exercise")?",
+            isPresented: Binding(
+                get: { pendingDeletionName != nil },
+                set: { if !$0 { pendingDeletionName = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                if let pendingDeletionName {
+                    store.deleteExercise(named: pendingDeletionName)
+                }
+                pendingDeletionName = nil
+            }
+            Button("Cancel", role: .cancel) { pendingDeletionName = nil }
+        } message: {
+            Text("This removes the exercise from every workout plan. This action cannot be undone.")
+        }
     }
 }
 

@@ -136,10 +136,11 @@ struct SwipeLeftToDelete<Content: View>: View {
     @State private var offset: CGFloat = 0
     @State private var dragOrigin: CGFloat = 0
     @State private var isDragging = false
+    @State private var showingDeleteConfirmation = false
 
     var body: some View {
         ZStack(alignment: .trailing) {
-            Button(role: .destructive, action: action) {
+            Button(role: .destructive, action: requestDeletion) {
                 Label("Delete \(label)", systemImage: "trash.fill")
                     .labelStyle(.iconOnly).font(.title2.bold()).foregroundStyle(.white)
                     .frame(width: 82).frame(maxHeight: .infinity)
@@ -166,13 +167,23 @@ struct SwipeLeftToDelete<Content: View>: View {
                     defer { isDragging = false }
                     let predictedOffset = dragOrigin + value.predictedEndTranslation.width
                     if predictedOffset < -150 {
-                        withAnimation(.snappy) { offset = -UIScreen.main.bounds.width }
-                        action()
+                        requestDeletion()
                     } else {
                         withAnimation(.snappy) { offset = predictedOffset < -45 ? -82 : 0 }
                     }
                 }
         )
+        .confirmationDialog("Delete \(label)?", isPresented: $showingDeleteConfirmation, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: action)
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This action cannot be undone.")
+        }
+    }
+
+    private func requestDeletion() {
+        withAnimation(.snappy) { offset = 0 }
+        showingDeleteConfirmation = true
     }
 }
 
