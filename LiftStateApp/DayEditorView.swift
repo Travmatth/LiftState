@@ -166,9 +166,14 @@ struct ExerciseEditorView: View {
         Form {
             TextField("Exercise name", text: $exercise.name)
             if exercise.duration != nil {
-                Stepper("Duration: \(Int(exercise.duration ?? 0)) sec", value: Binding(
+                Stepper("Hold duration: \(Int(exercise.duration ?? 0)) sec", value: Binding(
                     get: { exercise.duration ?? 45 }, set: { exercise.duration = $0 }
                 ), in: 5...600, step: 5)
+                LabeledContent("Optional weight") {
+                    TextField("0 lb", value: $exercise.targetWeight, format: .number)
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                }
                 Toggle("Per side", isOn: $exercise.isPerSide)
             } else {
                 Stepper("Target reps: \(exercise.targetReps)", value: $exercise.targetReps, in: 1...100)

@@ -32,7 +32,12 @@ struct Exercise: Identifiable, Codable, Hashable, Sendable {
     var notes = ""
 
     var prescription: String {
-        if let duration { return "\(Int(duration)) sec" + (isPerSide ? " / side" : "") }
+        if let duration {
+            let hold = "\(Int(duration)) sec" + (isPerSide ? " / side" : "")
+            guard targetWeight > 0 else { return hold }
+            let weight = targetWeight.formatted(.number.precision(.fractionLength(0...1)))
+            return "\(weight) lb · \(hold)"
+        }
         return "\(targetWeight.formatted(.number.precision(.fractionLength(0...1)))) lb × \(targetReps)"
     }
 }
