@@ -17,6 +17,16 @@ struct DayEditorView: View {
             let plan = store.plans[planIndex]
             ScrollView {
                 VStack(spacing: 14) {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text("DAY NAME").font(.caption.bold()).foregroundStyle(.secondary)
+                        TextField("e.g. Day 4 — Upper Body", text: $store.plans[planIndex].days[dayIndex].name)
+                            .font(.title3.bold())
+                            .textInputAutocapitalization(.words)
+                            .submitLabel(.done)
+                    }
+                    .padding(16)
+                    .background(LiftTheme.card, in: RoundedRectangle(cornerRadius: 14))
+
                     ForEach(Array($store.plans[planIndex].days[dayIndex].blocks.enumerated()), id: \.element.id) { blockIndex, $block in
                         VStack(spacing: 0) {
                             HStack {
