@@ -5,6 +5,9 @@ struct DayEditorView: View {
     @Environment(AppStore.self) private var store
     let route: PlanDayRoute
     @State private var showingBlockTypes = false
+    @State private var showingNewExercise = false
+    @State private var targetBlockID: UUID?
+    @State private var exerciseDraft = Exercise(name: "New Exercise", targetReps: 8, targetWeight: 0)
 
     private var planIndex: Int? { store.plans.firstIndex { $0.id == route.planID } }
     private var dayIndex: Int? {
@@ -72,12 +75,14 @@ struct DayEditorView: View {
                                 if exerciseIndex < block.exercises.count - 1 { Divider().padding(.leading, 50) }
                             }
                             Button {
-                                block.exercises.append(Exercise(
+                                targetBlockID = block.id
+                                exerciseDraft = Exercise(
                                     name: block.kind == .timed ? "New Timed Exercise" : "New Exercise",
                                     targetReps: block.kind == .timed ? 0 : 8,
                                     targetWeight: 0,
                                     duration: block.kind == .timed ? 45 : nil
-                                ))
+                                )
+                                showingNewExercise = true
                             } label: {
                                 Label("Add Exercise", systemImage: "plus").font(.caption.bold())
                                     .frame(maxWidth: .infinity).padding(.vertical, 9)
@@ -167,6 +172,45 @@ struct DayEditorView: View {
                 ForEach(BlockKind.allCases) { kind in
                     Button(kind.title) { store.addBlock(kind, to: route.dayID, in: route.planID) }
                 }
+            }
+            .sheet(isPresented: $showingNewExercise) {
+                NavigationStack {
+                    ExerciseEditorView(exercise: $exerciseDraft)
+                        .navigationTitle("Add Exercise")
+                        .safeAreaInset(edge: .bottom) {
+                            VStack(spacing: 10) {
+                                Button {
+                                    guard let targetBlockID else { return }
+                                    store.addExercise(
+                                        exerciseDraft,
+                                        to: targetBlockID,
+                                        in: route.dayID,
+                                        planID: route.planID
+                                    )
+                                    showingNewExercise = false
+                                } label: {
+                                    Label("Save Exercise", systemImage: "checkmark")
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(12)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .disabled(exerciseDraft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                                Button("Quit Without Saving", role: .destructive) {
+                                    showingNewExercise = false
+                                }
+                            }
+                            .padding(16)
+                            .background(.ultraThinMaterial)
+                        }
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("Cancel") { showingNewExercise = false }
+                            }
+                        }
+                }
+                .interactiveDismissDisabled()
             }
         } else {
             ContentUnavailableView("Day Not Found", systemImage: "exclamationmark.triangle")
