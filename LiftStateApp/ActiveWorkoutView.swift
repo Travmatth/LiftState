@@ -41,7 +41,7 @@ struct ActiveWorkoutView: View {
             }
             .confirmationDialog("End this workout?", isPresented: $showingFinish) {
                 Button("Finish and Save") { session.finishEarly(); store.completeSession() }
-                Button("Quit Without Saving", role: .destructive) { showingDiscard = true }
+                Button("Quit Without Saving", role: .destructive) { store.discardSession() }
                 Button("Keep Working", role: .cancel) {}
             }
             .confirmationDialog("Discard this workout?", isPresented: $showingDiscard, titleVisibility: .visible) {

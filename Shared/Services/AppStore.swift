@@ -6,6 +6,7 @@ final class AppStore {
     var plans: [WorkoutPlan] = [] { didSet { savePlans() } }
     var history: [WorkoutRecord] = [] { didSet { saveHistory() } }
     var activeSession: WorkoutSession?
+    var plansNavigationID = UUID()
 
     private let plansURL: URL
     private let historyURL: URL
@@ -52,6 +53,7 @@ final class AppStore {
         PhoneConnectivity.shared.onCommand = nil
 #endif
         activeSession = nil
+        plansNavigationID = UUID()
         try? FileManager.default.removeItem(at: sessionURL)
     }
 

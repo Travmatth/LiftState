@@ -3,17 +3,23 @@ import HealthKit
 
 struct RootView: View {
     @Environment(AppStore.self) private var store
+    @State private var selectedTab = 0
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             NavigationStack { PlansView() }
+                .id(store.plansNavigationID)
                 .tabItem { Label("Plans", systemImage: "calendar") }
+                .tag(0)
             NavigationStack { HistoryView() }
                 .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
+                .tag(1)
             NavigationStack { ExerciseLibraryView() }
                 .tabItem { Label("Exercises", systemImage: "figure.strengthtraining.traditional") }
+                .tag(2)
             NavigationStack { SettingsView() }
                 .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tag(3)
         }
         .tint(LiftTheme.blue)
         .preferredColorScheme(.dark)
@@ -22,6 +28,9 @@ struct RootView: View {
             set: { _ in }
         )) {
             if let session = store.activeSession { ActiveWorkoutView(session: session) }
+        }
+        .onChange(of: store.activeSession != nil) { wasActive, isActive in
+            if wasActive && !isActive { selectedTab = 0 }
         }
     }
 }
